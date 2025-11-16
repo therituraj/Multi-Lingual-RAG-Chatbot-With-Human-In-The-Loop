@@ -1,11 +1,30 @@
 import { useTheme } from "../../context/ThemeContext";
 
-export default function ThemeToggler() {
+type ThemeToggleProps = {
+  variant?: "solid" | "outline"; // choose between two designs
+  className?: string;            // optional styling override
+};
+
+export default function ThemeToggle({
+  variant = "solid",
+  className = "",
+}: ThemeToggleProps) {
   const { toggleTheme } = useTheme();
+
+  const baseClasses =
+    "inline-flex items-center justify-center rounded-full transition-colors";
+
+  const variantClasses = {
+    solid:
+      "size-14 text-white bg-brand-500 hover:bg-brand-600",
+    outline:
+      "h-11 w-11 bg-white border border-gray-200 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white",
+  };
+
   return (
     <button
       onClick={toggleTheme}
-      className="inline-flex items-center justify-center text-white transition-colors rounded-full size-14 bg-brand-500 hover:bg-brand-600"
+      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
     >
       <svg
         className="hidden dark:block"

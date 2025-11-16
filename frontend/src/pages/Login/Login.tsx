@@ -160,7 +160,7 @@ function Login() {
                     </div>
                     {/* <!-- Toggler --> */}
                     <div className="fixed right-6 bottom-6 z-50">
-                        <ThemeToggler/>
+                        <ThemeToggler variant="solid"/>
                     </div>
                 </div>
             </div>
