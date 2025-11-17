@@ -5,6 +5,8 @@ import Dashboard from "./pages/Dashboard/Dashboard"
 import Signup from "./pages/Signup/Signup"
 import Signin from "./pages/Signin/Signin"
 import ForgotPassword from "./pages/Forgot-Password/Forgot-Password"
+import OrganizationSettings from "./pages/Organization/OrganizationSettings"
+import ChatbotSettings from "./pages/ChatbotSetting/ChatbotSetting"
 function App() {
 
   return (
@@ -19,6 +21,8 @@ function App() {
       <Routes>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/org" element={<OrganizationSettings />} />
+            <Route path="/ui" element={<ChatbotSettings />} />
           </Route>
       </Routes>
 

@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
-import { PiBookLight, PiGlobeLight, PiTerminalWindow, PiDotsThreeBold, PiMegaphoneLight, PiCaretDown, PiGridFour, PiUserCircleGear, PiCodeLight, PiDatabase } from "react-icons/pi";
+import { PiBookLight,PiArrowSquareOutBold, PiGlobeLight, PiTerminalWindow, PiDotsThreeBold, PiMegaphoneLight, PiCaretDown, PiGridFour, PiUserCircleGear, PiCodeLight, PiDatabase } from "react-icons/pi";
 import { useSidebar } from "./../../context/SidebarContext";
 import { TbMessageChatbot } from "react-icons/tb";
 type NavItem = {
   name: string;
   icon: React.ReactNode;
+  pro?: boolean;
   path?: string;
   subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
 };
@@ -45,9 +46,9 @@ const navItems: NavItem[] = [
   {
     icon: <TbMessageChatbot />,
     name: "Chatbot Settings",
-    path: "/chnatbot",
+    path: "/chatbot",
     subItems: [
-      { name: "Ui Settings", path: "/ecommerce", pro: false },
+      { name: "Ui Settings", path: "/ui", pro: false },
       { name: "Instructions", path: "/ecommerce", pro: false },
       { name: "Languages", path: "/ecommerce", pro: false },
     ],
@@ -57,8 +58,8 @@ const navItems: NavItem[] = [
     name: "Console",
     path: "/console",
     subItems: [
-      { name: "System Logs", path: "/ecommerce", pro: false },
-      { name: "Security Keys", path: "/ecommerce", pro: false },
+      { name: "System Logs", path: "/logs", pro: false },
+      { name: "Security Keys", path: "/keys", pro: false },
     ],
   },
 ];
@@ -76,6 +77,7 @@ const othersItems: NavItem[] = [
   {
     icon: <PiBookLight />,
     name: "Documentation",
+    pro: true,
     path: "/documentation",
   },
   {
@@ -193,6 +195,7 @@ const AppSidebar: React.FC = () => {
             nav.path && (
               <Link
                 to={nav.path}
+               {...(nav.pro ? { target: "_blank" } : {})}
                 className={`menu-item group ${isActive(nav.path) ? "menu-item-active" : "menu-item-inactive"
                   }`}
               >
@@ -207,6 +210,17 @@ const AppSidebar: React.FC = () => {
                 {(isExpanded || isHovered || isMobileOpen) && (
                   <span className="menu-item-text">{nav.name}</span>
                 )}
+                {nav.pro && (
+                          <span
+                            className={`ml-auto ${isActive(nav.path)
+                                ? "menu-dropdown-badge-active"
+                                : "menu-dropdown-badge-inactive"
+                              }`}
+                          >
+                            
+                            <PiArrowSquareOutBold className="text-md"/>
+                          </span>
+                        )}
               </Link>
             )
           )}
