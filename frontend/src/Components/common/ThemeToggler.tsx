@@ -12,7 +12,7 @@ export default function ThemeToggle({
   const { toggleTheme } = useTheme();
 
   const baseClasses =
-    "inline-flex items-center justify-center rounded-full transition-colors";
+    "inline-flex items-center justify-center rounded-xl transition-colors";
 
   const variantClasses = {
     solid:

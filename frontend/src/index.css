@@ -768,3 +768,15 @@ span.flatpickr-weekday,
 .simplebar-scrollbar.simplebar-visible:before {
   @apply opacity-100;
 }
+/* .bg-grid-pattern {
+          background-image: 
+            linear-gradient(to right, rgba(0,0,0,0.1) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0,0,0,0.1) 1px, transparent 1px);
+          background-size: 40px 40px;
+        } */
+        
+        .bg-grid-pattern {
+          background-image: url('./assets/grid-01.svg');
+          background-repeat: repeat;
+          background-size: cover;
+        }

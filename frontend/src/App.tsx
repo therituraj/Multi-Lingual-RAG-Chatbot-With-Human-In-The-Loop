@@ -1,8 +1,10 @@
 import { BrowserRouter,Route,Routes } from "react-router-dom"
-import Login from "./pages/Login/Login"
 import Home from "./pages/Home/Home"
 import AppLayout from "./Components/layout/AppLayout"
 import Dashboard from "./pages/Dashboard/Dashboard"
+import Signup from "./pages/Signup/Signup"
+import Signin from "./pages/Signin/Signin"
+import ForgotPassword from "./pages/Forgot-Password/Forgot-Password"
 function App() {
 
   return (
@@ -10,13 +12,14 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" index element={<Home />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/signin" element={<Signin />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
       <Routes>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
-        <Route path="*" element={<Home />} />
       </Routes>
 
     </BrowserRouter>

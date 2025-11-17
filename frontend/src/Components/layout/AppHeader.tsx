@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useSidebar } from "./../../context/SidebarContext";
 import ThemeToggler from "./../common/ThemeToggler";
 import UserDropdown from "./../common/UserDropdown";
+import OrganizationSwitcher from "./OrganizationSwitcher";
 
 const AppHeader: React.FC = () => {
   const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
@@ -115,7 +116,7 @@ const AppHeader: React.FC = () => {
             </svg>
           </button>
 
-          <div className="hidden lg:block">
+          {/* <div className="hidden lg:block">
             <form>
               <div className="relative">
                 <span className="absolute -translate-y-1/2 pointer-events-none left-4 top-1/2">
@@ -148,7 +149,8 @@ const AppHeader: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
+          </div> */}
+            <OrganizationSwitcher/>
         </div>
         <div
           className={`${
