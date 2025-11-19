@@ -19,10 +19,10 @@ const navItems: NavItem[] = [
     path: '/dashboard'
   },
   {
-    name: "My Organization",
+    name: "My Workspaces",
     icon: <PiGlobeLight />,
     subItems: [
-      { name: "Organization Settings", path: "/org", pro: false },
+      { name: "Workspaces Settings", path: "/workspaces", pro: false },
       { name: "Members & Roles", path: "/roles", pro: false },
     ],
   },
@@ -49,8 +49,7 @@ const navItems: NavItem[] = [
     path: "/chatbot",
     subItems: [
       { name: "Ui Settings", path: "/ui", pro: false },
-      { name: "Instructions", path: "/ecommerce", pro: false },
-      { name: "Languages", path: "/ecommerce", pro: false },
+      { name: "Instructions", path: "/instructions", pro: false },
     ],
   },
   {
@@ -59,7 +58,6 @@ const navItems: NavItem[] = [
     path: "/console",
     subItems: [
       { name: "System Logs", path: "/logs", pro: false },
-      { name: "Security Keys", path: "/keys", pro: false },
     ],
   },
 ];

@@ -1,30 +1,30 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PiPlusBold } from "react-icons/pi"
-const OrganizationSwitcher = () => {
+const WorkspaceSwitcher = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedOrg, setSelectedOrg] = useState(null);
+  const [selectedWorkspace, setSelectedWorkspace] = useState(null);
   const dropdownRef = useRef(null);
 
-  // Sample organizations - replace with your actual data
-  const organizations = [
+  // Sample Workspaces - replace with your actual data
+  const Workspaces = [
     { id: '1', name: 'Acme Corporation', avatar: 'AC' },
     { id: '2', name: 'Tech Innovations', avatar: 'TI' },
     { id: '3', name: 'Digital Solutions', avatar: 'DS' },
     { id: '4', name: 'Cloud Services Inc', avatar: 'CS' },
   ];
 
-  // Load selected organization from memory on mount
+  // Load selected Workspace from memory on mount
   useEffect(() => {
-    const storedOrgId = localStorage.getItem('selectedOrganization');
-    if (storedOrgId) {
-      const org = organizations.find(o => o.id === storedOrgId);
-      if (org) {
-        setSelectedOrg(org);
+    const storedWorkspaceId = localStorage.getItem('selectedWorkspace');
+    if (storedWorkspaceId) {
+      const Workspace = Workspaces.find(o => o.id === storedWorkspaceId);
+      if (Workspace) {
+        setSelectedWorkspace(Workspace);
       }
     } else {
-      // Set first organization as default
-      setSelectedOrg(organizations[0]);
+      // Set first Workspace as default
+      setSelectedWorkspace(Workspaces[0]);
     }
   }, []);
 
@@ -40,16 +40,16 @@ const OrganizationSwitcher = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleOrgChange = (org) => {
-    setSelectedOrg(org);
-    localStorage.setItem('selectedOrganization', org.id);
+  const handleWorkspaceChange = (Workspace) => {
+    setSelectedWorkspace(Workspace);
+    localStorage.setItem('selectedWorkspace', Workspace.id);
     setIsOpen(false);
     
     // You can dispatch a custom event here if other components need to react
-    window.dispatchEvent(new CustomEvent('organizationChanged', { detail: org }));
+    window.dispatchEvent(new CustomEvent('WorkspaceChanged', { detail: Workspace }));
   };
 
-  if (!selectedOrg) return null;
+  if (!selectedWorkspace) return null;
 
   return (
     <div className="hidden lg:block">
@@ -59,10 +59,10 @@ const OrganizationSwitcher = () => {
           className="flex h-11 w-full items-center gap-3 rounded-lg border border-gray-200 bg-transparent px-3 py-2.5 text-sm text-gray-800 shadow-theme-xs transition-colors hover:bg-gray-50 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-900 dark:bg-white/[0.03] dark:text-white/90 dark:hover:bg-white/[0.06] dark:focus:border-brand-800 xl:w-[280px]"
         >
           <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-brand-500 text-xs font-semibold text-white">
-            {selectedOrg.avatar}
+            {selectedWorkspace.avatar}
           </div>
           <span className="flex-1 truncate text-left font-medium">
-            {selectedOrg.name}
+            {selectedWorkspace.name}
           </span>
           <svg
             className={`h-4 w-4 flex-shrink-0 fill-gray-500 transition-transform dark:fill-gray-400 ${
@@ -70,7 +70,7 @@ const OrganizationSwitcher = () => {
             }`}
             viewBox="0 0 20 20"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+            xmlns="http://www.w3.Workspace/2000/svg"
           >
             <path
               fillRule="evenodd"
@@ -84,35 +84,35 @@ const OrganizationSwitcher = () => {
           <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900">
             <div className="max-h-[300px] overflow-y-auto">
               <div className="px-2 py-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
-                Switch Organization
+                Switch Workspace
               </div>
               
-              {organizations.map((org) => (
+              {Workspaces.map((Workspace) => (
                 <button
-                  key={org.id}
-                  onClick={() => handleOrgChange(org)}
+                  key={Workspace.id}
+                  onClick={() => handleWorkspaceChange(Workspace)}
                   className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors hover:bg-gray-50 dark:hover:bg-white/[0.06] ${
-                    selectedOrg.id === org.id
+                    selectedWorkspace.id === Workspace.id
                       ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400'
                       : 'text-gray-700 dark:text-gray-300'
                   }`}
                 >
                   <div
                     className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-xs font-semibold ${
-                      selectedOrg.id === org.id
+                      selectedWorkspace.id === Workspace.id
                         ? 'bg-brand-500 text-white'
                         : 'bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
                     }`}
                   >
-                    {org.avatar}
+                    {Workspace.avatar}
                   </div>
-                  <span className="flex-1 truncate font-medium">{org.name}</span>
-                  {selectedOrg.id === org.id && (
+                  <span className="flex-1 truncate font-medium">{Workspace.name}</span>
+                  {selectedWorkspace.id === Workspace.id && (
                     <svg
                       className="h-4 w-4 flex-shrink-0 fill-brand-600 dark:fill-brand-400"
                       viewBox="0 0 20 20"
                       fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
+                      xmlns="http://www.w3.Workspace/2000/svg"
                     >
                       <path
                         fillRule="evenodd"
@@ -128,7 +128,7 @@ const OrganizationSwitcher = () => {
                 <Link to="/" className="px-2 block bg-brand-500 w-full py-3 rounded-xl text-md font-medium text-white">
                    <div className='flex items-center gap-2 justify-center'>
                     
-                    <PiPlusBold className='text-white'/> Create Organization
+                    <PiPlusBold className='text-white'/> Create Workspace
                     </div>
                 </Link>
               </div>
@@ -140,4 +140,4 @@ const OrganizationSwitcher = () => {
   );
 };
 
-export default OrganizationSwitcher;
+export default WorkspaceSwitcher;

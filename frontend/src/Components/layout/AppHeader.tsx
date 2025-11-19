@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { useSidebar } from "./../../context/SidebarContext";
 import ThemeToggler from "./../common/ThemeToggler";
 import UserDropdown from "./../common/UserDropdown";
-import OrganizationSwitcher from "./OrganizationSwitcher";
+import WorkspaceSwitcher from "./WorkspaceSwitcher";
 
 const AppHeader: React.FC = () => {
   const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
@@ -150,7 +150,7 @@ const AppHeader: React.FC = () => {
               </div>
             </form>
           </div> */}
-            <OrganizationSwitcher/>
+            <WorkspaceSwitcher/>
         </div>
         <div
           className={`${

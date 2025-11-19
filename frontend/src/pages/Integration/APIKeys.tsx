@@ -24,7 +24,7 @@ export const APIKeys = () => {
     <>
     
     <Breadcrumb pageTitle="API Keys" pageDesc="Manage your api keys"/>
-    <div className="flex justify-between gap-4">
+    <div className="flex justify-between gap-4 md:flex-row flex-col">
       
       <div className="w-full rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/3">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -135,7 +135,7 @@ export const APIKeys = () => {
       </div>
 
         {/* Usage Stats */}
-        <div className="w-1/3 rounded-2xl border border-gray-200 p-5 lg:p-6 dark:border-gray-800 bg-white dark:bg-white/3">
+        <div className="md:w-1/3 w-full rounded-2xl border border-gray-200 p-5 lg:p-6 dark:border-gray-800 bg-white dark:bg-white/3">
           <h4 className="mb-4 text-base font-semibold text-gray-800 dark:text-white/90">
             Usage Statistics
           </h4>

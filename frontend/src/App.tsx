@@ -5,7 +5,7 @@ import Dashboard from "./pages/Dashboard/Dashboard"
 import Signup from "./pages/Signup/Signup"
 import Signin from "./pages/Signin/Signin"
 import ForgotPassword from "./pages/Forgot-Password/Forgot-Password"
-import OrganizationSettings from "./pages/Organization/OrganizationSettings"
+import { WorkspaceSettings } from "./pages/Workspaces/WorkspaceSettings"
 import ChatbotSettings from "./pages/ChatbotSetting/ChatbotSetting"
 import { Profile } from "./pages/Profile/Profile"
 import { ChangePassword } from "./pages/Profile/ChangePassword"
@@ -15,6 +15,8 @@ import { Channels } from "./pages/Integration/Channels"
 import { APIKeys } from "./pages/Integration/APIKeys"
 import { KnowledgeBase } from "./pages/Knowledge-Base/Knowledge-Base"
 import { Documents } from "./pages/Knowledge-Base/Documents"
+import { MembersAndRoles } from "./pages/Workspaces/MembersAndRoles"
+import { ConsoleLogs } from "./pages/ConsoleLogs/ConsoleLogs"
 function App() {
 
   return (
@@ -29,7 +31,9 @@ function App() {
       <Routes>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/org" element={<OrganizationSettings />} />
+
+            <Route path="/workspaces" element={<WorkspaceSettings />} />
+            <Route path="/roles" element={<MembersAndRoles />} />
             <Route path="/ui" element={<ChatbotSettings />} />
 
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
@@ -42,6 +46,8 @@ function App() {
             <Route path="/integration" element={<Integration />} />
             <Route path="/channels" element={<Channels />} />
             <Route path="/api-key" element={<APIKeys />} />
+
+            <Route path="/logs" element={<ConsoleLogs />} />
 
           </Route>
       </Routes>
