@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   FiMessageSquare, 
@@ -15,7 +15,8 @@ import {
   FiArrowRight,
   FiUpload,
   FiLink,
-  FiBarChart
+  FiBarChart,
+  FiExternalLink
 } from 'react-icons/fi';
 import grid_img from "./../../assets/grid-01.svg"
 import ThemeToggle from '../../Components/common/ThemeToggler';
@@ -53,16 +54,22 @@ const Navigation = () => {
           </div>
 
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <Link to="/" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Home
+            </Link>
+            <Link to="#features" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
               Features
-            </a>
-            <a href="#how-it-works" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            </Link>
+            <Link to="#how-it-works" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
               How It Works
-            </a>
-            <a href="#pricing" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-              Pricing
-            </a>
-            <NavLink to={'/signin'} className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            </Link>
+            <Link to="/docs" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              <div className='flex items-center gap-1.5'>
+                <p>Docs</p>
+                <FiExternalLink/>
+              </div>
+            </Link>
+            <NavLink to={'/signin'} className="px-4 py-2 text-sm font-medium  text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-brand-300 dark:hover:border-brand-700 transition-all shadow-lg hover:shadow-xl">
               Sign In
             </NavLink>
             <NavLink to={'/signup'} className="px-4 py-2 text-sm font-medium text-white bg-brand-500 rounded-lg hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/30">
@@ -87,21 +94,24 @@ const Navigation = () => {
           className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800"
         >
           <div className="px-4 py-4 space-y-3">
-            <a href="#features" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+            <Link to="/" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+              Home
+            </Link>
+            <Link to="#features" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
               Features
-            </a>
-            <a href="#how-it-works" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+            </Link>
+            <Link to="#how-it-works" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
               How It Works
-            </a>
-            <a href="#pricing" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
-              Pricing
-            </a>
-            <button className="w-full px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-left">
+            </Link>
+            <Link to="/docs" className="block px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+              Docs
+            </Link>
+            <NavLink to={'/signin'} className="w-full block text-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
               Sign In
-            </button>
-            <button className="w-full px-4 py-2 text-sm font-medium text-white bg-brand-500 rounded-lg hover:bg-brand-600 transition-colors">
+            </NavLink>
+            <NavLink to={'/signup'} className="w-full block text-center px-4 py-2 text-sm font-medium text-white bg-brand-500 rounded-lg hover:bg-brand-600 transition-colors">
               Get Started
-            </button>
+            </NavLink>
           </div>
         </motion.div>
       )}
@@ -114,16 +124,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 via-white to-brand-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 pt-16">
       <div className="absolute inset-0 bg-grid-pattern opacity-80"></div>
-      {/* <div className="absolute right-0 top-0 z-1 w-full max-w-[250px] xl:max-w-[450px]">
-                                <img src={grid_img} alt="grid" />
-                                <img src={grid_img} alt="grid" />
-                                <img src={grid_img} alt="grid" />
-                                <img src={grid_img} alt="grid" />
-                                <img src={grid_img} alt="grid" />
-                            </div>
-                            <div className="absolute bottom-0 left-0 z-1 w-full max-w-[250px] rotate-180 xl:max-w-[450px]">
-                                <img src={grid_img} alt="grid" />
-                            </div> */}
+ 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -607,7 +608,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="pt-8 border-t border-gray-800 text-center text-sm">
-          <p>© 2024 Vidur. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Vidur. All rights reserved.</p>
         </div>
       </div>
     </footer>

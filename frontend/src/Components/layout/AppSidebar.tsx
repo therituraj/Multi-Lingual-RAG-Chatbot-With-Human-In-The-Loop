@@ -69,7 +69,7 @@ const othersItems: NavItem[] = [
     icon: <PiUserCircleGear />,
     name: "User Setting",
     subItems: [
-      { name: "Edit Profile", path: "/edit-profile", pro: false },
+      { name: "Edit Profile", path: "/profile", pro: false },
       { name: "Change Password", path: "/change-password", pro: false },
       { name: "Login Activity", path: "/login-activity", pro: false },
     ],

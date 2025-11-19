@@ -23,8 +23,10 @@ export default function UserDropdown() {
         <span className="mr-3 overflow-hidden rounded-full h-11 w-11">
           <img src={userImage} alt="User" />
         </span>
-
-        <span className="block mr-1 font-medium text-theme-sm">Musharof</span>
+        <div className="text-left">
+          <span className="block mr-1 font-medium text-theme-sm">john deo</span>
+          <span className="block mr-1 font-medium text-theme-sm">johndeo@gmail.com</span>
+        </div>
         <svg
           className={`stroke-gray-500 dark:stroke-gray-400 transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""

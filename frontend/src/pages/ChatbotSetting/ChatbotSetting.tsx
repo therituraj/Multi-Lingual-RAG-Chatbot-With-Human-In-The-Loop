@@ -10,6 +10,7 @@ import {
   PiEyeBold,
   PiCodeBold
 } from 'react-icons/pi';
+import Breadcrumb from '../../Components/common/BreadCrumb';
 
 // Components
 const SettingSection = ({ title, icon: Icon, children, isOpen, onToggle }) => {
@@ -279,15 +280,7 @@ export default function ChatbotSettings() {
 
   return (
     <>
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Chatbot Settings
-          </h1>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            Customize your multilingual chatbot's appearance and behavior
-          </p>
-        </div>
+        <Breadcrumb pageTitle="Chatbot-Setting" pageDesc="Customize your multilingual chatbot's appearance and behavior"/>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Settings Panel */}
