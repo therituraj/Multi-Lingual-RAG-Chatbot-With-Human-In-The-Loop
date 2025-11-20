@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  # -----------------------
+  # MONGO DATABASE
+  # -----------------------
+  mongo:
+    image: mongo:6
+    restart: always
+    container_name: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # -----------------------
+  # MONGO EXPRESS (GUI)
+  # -----------------------
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    container_name: mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: mongoexpressuser
+      ME_CONFIG_BASICAUTH_PASSWORD: mongoexpresspass
+    depends_on:
+      - mongo
+
+  # -----------------------
+  # POSTGRES WITH PGVECTOR
+  # -----------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: always
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    shm_size: 128mb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # -----------------------
+  # ADMINER (GUI FOR POSTGRES)
+  # -----------------------
+  adminer:
+    image: adminer
+    restart: always
+    container_name: adminer
+    ports:
+      - "8080:1234"
+    depends_on:
+      - postgres
+
+# -----------------------
+# VOLUMES
+# -----------------------
+volumes:
+  mongo_data:
+  postgres_data:
