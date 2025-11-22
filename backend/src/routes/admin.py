@@ -1,5 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, Depends
-from backend.src.services.file_manager import FileManager, get_file_manager
+from utils.file_manager import FileManager, get_file_manager
 
 router = APIRouter()
 

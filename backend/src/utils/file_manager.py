@@ -3,7 +3,7 @@ import shutil
 from uuid import uuid4
 from fastapi import UploadFile, HTTPException
 from datetime import datetime
-from backend.src.config import get_settings
+from config import get_settings
 
 class FileManager:
     def __init__(self):
