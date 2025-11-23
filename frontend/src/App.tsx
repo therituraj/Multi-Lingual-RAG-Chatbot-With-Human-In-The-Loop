@@ -17,10 +17,16 @@ import { KnowledgeBase } from "./pages/Knowledge-Base/Knowledge-Base"
 import { Documents } from "./pages/Knowledge-Base/Documents"
 import { MembersAndRoles } from "./pages/Workspaces/MembersAndRoles"
 import { ConsoleLogs } from "./pages/ConsoleLogs/ConsoleLogs"
+
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 function App() {
 
   return (
     <>
+    <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
+    
     <BrowserRouter>
       <Routes>
         <Route path="/" index element={<Home />} />

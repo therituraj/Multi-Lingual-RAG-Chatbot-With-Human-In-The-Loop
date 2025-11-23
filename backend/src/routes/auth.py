@@ -61,6 +61,7 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
     6. Store JWT token in httponly cookie
     7. Return Success Response with User Details and Token
     """
+    print(user)
     db_user = UserCRUD.get_user_by_email(db, user.email)
     if not db_user:
         raise HTTPException(
