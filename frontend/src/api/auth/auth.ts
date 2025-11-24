@@ -6,7 +6,7 @@ interface Credential {
 }
 
 interface User extends Credential{
-    fullname: string;
+    full_name: string;
 }
 
 
@@ -15,8 +15,8 @@ export const getUsers = async () => {
   return res.data;
 };
 
-export const createUser = async (user:User) => {
-  const res = await api.post("/users", user);
+export const signUp = async (user:User) => {
+  const res = await api.post("/auth/signup", user);
   return res.data;
 };
 

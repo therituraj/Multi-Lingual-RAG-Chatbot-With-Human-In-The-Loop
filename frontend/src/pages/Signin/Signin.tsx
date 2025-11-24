@@ -5,7 +5,7 @@ import { loginSchema } from "./../../schema/authSchema";
 import { useAuthStore } from "./../../store/authStore";
 import { toast } from "react-toastify";
 
-import { data, Link } from "react-router-dom"
+import { Link } from "react-router-dom"
 import grid_img from "./../../assets/grid-01.svg"
 import ThemeToggler from "../../Components/common/ThemeToggler.tsx"
 import { useNavigate } from "react-router-dom";
