@@ -42,6 +42,8 @@ export default function UserDropdown() {
     },
   });
 
+  const user = useAuthStore((state) => state.user)
+  console.log(user)
 
   return (
     <div className="relative">
@@ -53,8 +55,8 @@ export default function UserDropdown() {
           <img src={userImage} alt="User" />
         </span>
         <div className="text-left">
-          <span className="block mr-1 font-medium text-theme-sm">john deo</span>
-          <span className="block mr-1 font-medium text-theme-sm">johndeo@gmail.com</span>
+          <span className="block mr-1 font-medium text-theme-sm">{user?.full_name}</span>
+          <span className="block mr-1 font-medium text-theme-sm">{user?.email}</span>
         </div>
         <svg
           className={`stroke-gray-500 dark:stroke-gray-400 transition-transform duration-200 ${
@@ -83,10 +85,10 @@ export default function UserDropdown() {
       >
         <div className="block md:hidden">
           <span className="block font-medium text-gray-700 text-theme-sm dark:text-gray-400">
-            john deo
+            {user?.full_name}
           </span>
           <span className="mt-0.5 block text-theme-xs text-gray-500 dark:text-gray-400">
-            johndeo@gmail.com
+            {user?.email}
           </span>
         </div>
 

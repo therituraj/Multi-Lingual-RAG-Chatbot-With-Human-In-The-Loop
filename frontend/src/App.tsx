@@ -1,4 +1,5 @@
-import { BrowserRouter,Route,Routes } from "react-router-dom"
+import { useState,useEffect } from "react"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Home from "./pages/Home/Home"
 import AppLayout from "./Components/layout/AppLayout"
 import Dashboard from "./pages/Dashboard/Dashboard"
@@ -20,21 +21,22 @@ import { ConsoleLogs } from "./pages/ConsoleLogs/ConsoleLogs"
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTheme } from "./context/ThemeContext"
 
 function App() {
-
+    const { theme } = useTheme();
   return (
     <>
-    <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
-    
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" index element={<Home />} />
-        <Route path="/signin" element={<Signin />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-      </Routes>
-      <Routes>
+      <ToastContainer theme={theme} position="bottom-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
+
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" index element={<Home />} />
+          <Route path="/signin" element={<Signin />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+        </Routes>
+        <Routes>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
 
@@ -56,9 +58,9 @@ function App() {
             <Route path="/logs" element={<ConsoleLogs />} />
 
           </Route>
-      </Routes>
+        </Routes>
 
-    </BrowserRouter>
+      </BrowserRouter>
     </>
   )
 }

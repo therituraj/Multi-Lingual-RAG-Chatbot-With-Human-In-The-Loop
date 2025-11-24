@@ -1,7 +1,8 @@
 import { create } from "zustand";
 
 interface User {
-  fullname: string;
+  id: string;
+  full_name: string;
   email: string;
 }
 
