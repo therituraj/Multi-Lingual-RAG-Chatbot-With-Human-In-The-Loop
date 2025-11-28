@@ -3,6 +3,14 @@ from jose import JWTError, jwt
 from datetime import datetime, timedelta
 from typing import Optional
 import os
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+
+from utils.get_db import get_db
+from models.user_db_model import UserDB  # adjust import if your user model is elsewhere
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/signin")
 
 # Password hashing
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
@@ -40,3 +48,41 @@ def decode_token(token: str) -> Optional[dict]:
         return payload
     except JWTError:
         return None
+    
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+    """
+    Extracts and validates the JWT token, then returns the authenticated user.
+    """
+
+    # Decode JWT token
+    payload = decode_token(token)
+    if payload is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    user_id: str = payload.get("sub")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token: no user ID inside",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # Fetch user from DB
+    user = db.query(UserDB).filter(UserDB.id == user_id).first()
+
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    return user

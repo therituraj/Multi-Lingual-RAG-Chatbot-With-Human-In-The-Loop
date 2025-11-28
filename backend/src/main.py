@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routes.admin import router as admin_router
 from routes.auth import router as auth_router
+from routes.workspaces import router as workspaces_router
 
 app = FastAPI()
 
@@ -29,6 +30,7 @@ app.add_middleware(
 
 app.include_router(admin_router, prefix="/admin", tags=["Admin"])
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
+app.include_router(workspaces_router, prefix="/workspaces", tags=["Workspaces"])
 
 @app.get("/",tags=["Health Check"])
 def health():

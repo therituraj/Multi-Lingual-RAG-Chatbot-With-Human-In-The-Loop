@@ -2,6 +2,7 @@ from sqlalchemy import Column, String, Boolean, Integer, DateTime
 from utils.get_db import Base
 from datetime import datetime
 import uuid
+from sqlalchemy.orm import relationship
 
 class UserDB(Base):
     __tablename__ = "users"
@@ -18,3 +19,4 @@ class UserDB(Base):
     account_locked_until = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    workspaces = relationship("WorkspaceDB", back_populates="user", cascade="all, delete")
