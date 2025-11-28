@@ -1,46 +1,31 @@
 import React, { useState } from 'react';
 import Breadcrumb from '../../Components/common/BreadCrumb';
 
-// Integration Page Component
 export const Integration = () => {
-  const [selectedMethod, setSelectedMethod] = useState('iframe');
+  const [selectedMethod, setSelectedMethod] = useState('script');
   const [copied, setCopied] = useState(false);
 
-  const iframeCode = `<iframe
-  src="https://chatbot.yourdomain.com/widget?key=YOUR_API_KEY"
-  width="400"
-  height="600"
-  frameborder="0"
-  allow="microphone"
-></iframe>`;
 
-  const scriptCode = `<script src="https://chatbot.yourdomain.com/widget.js"></script>
-<script>
-  ChatbotWidget.init({
-    apiKey: 'YOUR_API_KEY',
-    position: 'bottom-right',
-    theme: 'light'
-  });
-</script>`;
+  const scriptCode = `<script>
+  (function() {
+    window.chatbotConfig = {
+      apiKey: "chatbot_abc123xyz789",
+      chatbotId: "bot_12345",
+      baseUrl: "https://your-api.com"
+    };
+    var script = document.createElement('script');
+    script.src = "http://localhost:5173/chatbot-widget.js";
+    script.async = true;
+    document.head.appendChild(script);
+  })();
+</script>
 
-  const reactCode = `import { ChatbotWidget } from '@chatbot/react';
+`;
 
-function App() {
-  return (
-    <ChatbotWidget
-      apiKey="YOUR_API_KEY"
-      position="bottom-right"
-      theme="light"
-    />
-  );
-}`;
 
   const getCode = () => {
-    switch(selectedMethod) {
-      case 'iframe': return iframeCode;
-      case 'script': return scriptCode;
-      case 'react': return reactCode;
-      default: return iframeCode;
+    if(selectedMethod === 'script'){
+      return scriptCode
     }
   };
 
@@ -69,24 +54,7 @@ function App() {
           </h4>
           
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 mb-6">
-            <button
-              onClick={() => setSelectedMethod('iframe')}
-              className={`flex flex-col items-center gap-3 rounded-xl border p-5 transition-all ${
-                selectedMethod === 'iframe'
-                  ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                  : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700'
-              }`}
-            >
-              <svg className="fill-current text-gray-700 dark:text-gray-400" width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M21 3H3C1.9 3 1 3.9 1 5V19C1 20.1 1.9 21 3 21H21C22.1 21 23 20.1 23 19V5C23 3.9 22.1 3 21 3ZM21 19H3V5H21V19Z"/>
-                <path d="M7 7H9V17H7V7ZM11 7H13V17H11V7ZM15 7H17V17H15V7Z"/>
-              </svg>
-              <div className="text-center">
-                <p className="font-medium text-gray-800 dark:text-white/90">iFrame</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Embed directly</p>
-              </div>
-            </button>
-
+          
             <button
               onClick={() => setSelectedMethod('script')}
               className={`flex flex-col items-center gap-3 rounded-xl border p-5 transition-all ${
@@ -101,23 +69,6 @@ function App() {
               <div className="text-center">
                 <p className="font-medium text-gray-800 dark:text-white/90">Script Tag</p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">JavaScript widget</p>
-              </div>
-            </button>
-
-            <button
-              onClick={() => setSelectedMethod('react')}
-              className={`flex flex-col items-center gap-3 rounded-xl border p-5 transition-all ${
-                selectedMethod === 'react'
-                  ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                  : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700'
-              }`}
-            >
-              <svg className="fill-current text-gray-700 dark:text-gray-400" width="32" height="32" viewBox="0 0 24 24">
-                <path d="M12 10.11C13.03 10.11 13.87 10.95 13.87 12C13.87 13.04 13.03 13.88 12 13.88C10.97 13.88 10.13 13.04 10.13 12C10.13 10.95 10.97 10.11 12 10.11M7.37 20C8 20.38 9.38 19.8 10.97 18.3C9.54 16.87 8.27 15.21 7.37 13.5C5.27 14.07 3.75 14.35 3.75 15C3.75 16.62 5.37 18.23 7.37 20M14.5 9C15.59 9 16.5 9.91 16.5 11C16.5 12.09 15.59 13 14.5 13C13.41 13 12.5 12.09 12.5 11C12.5 9.91 13.41 9 14.5 9M16.63 20C18.63 18.23 20.25 16.62 20.25 15C20.25 14.35 18.73 14.07 16.63 13.5C15.73 15.21 14.46 16.87 13.03 18.3C14.62 19.8 16 20.38 16.63 20M4 15C4 16.27 5.96 18.59 9 20.5C12.04 18.59 14 16.27 14 15C14 13.73 12.04 11.41 9 9.5C5.96 11.41 4 13.73 4 15Z"/>
-              </svg>
-              <div className="text-center">
-                <p className="font-medium text-gray-800 dark:text-white/90">React</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Component</p>
               </div>
             </button>
           </div>

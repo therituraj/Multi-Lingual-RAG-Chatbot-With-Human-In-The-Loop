@@ -23,7 +23,7 @@ const navItems: NavItem[] = [
     icon: <PiGlobeLight />,
     subItems: [
       { name: "Workspaces Settings", path: "/workspaces", pro: false },
-      { name: "Members & Roles", path: "/roles", pro: false },
+      { name: "Manage Flows", path: "/flows", pro: false },
     ],
   },
   {
@@ -32,6 +32,7 @@ const navItems: NavItem[] = [
     subItems: [
       { name: "Knowledge Base", path: "/knowledge-base", pro: false },
       { name: "Documents", path: "/documents", pro: false },
+      { name: "FAQ's", path: "/faqs", pro: false },
     ],
   },
   {
