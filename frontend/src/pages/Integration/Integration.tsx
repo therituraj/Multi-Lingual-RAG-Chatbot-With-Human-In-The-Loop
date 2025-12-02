@@ -6,12 +6,13 @@ export const Integration = () => {
   const [copied, setCopied] = useState(false);
 
 
-  const scriptCode = `<script>
+  const scriptCode = `
+  <script>
   (function() {
     window.chatbotConfig = {
       apiKey: "chatbot_abc123xyz789",
       chatbotId: "bot_12345",
-      baseUrl: "https://your-api.com"
+      baseUrl: "http://localhost:8000"
     };
     var script = document.createElement('script');
     script.src = "http://localhost:5173/chatbot-widget.js";

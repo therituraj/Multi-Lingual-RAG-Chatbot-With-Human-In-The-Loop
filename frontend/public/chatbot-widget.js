@@ -526,15 +526,15 @@
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'X-API-Key': this.apiKey
+            // 'X-API-Key': this.apiKey
           },
           body: JSON.stringify({
             message: message,
-            session_id: this.sessionId,
-            metadata: metadata
+            // session_id: this.sessionId,
+            // metadata: metadata
           })
         });
-        
+        console.log(response)
         // Remove typing indicator
         typingIndicator.remove();
         

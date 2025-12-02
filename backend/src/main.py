@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes.admin import router as admin_router
 from routes.auth import router as auth_router
 from routes.workspaces import router as workspaces_router
+from routes.chatbot import router as chatbot_router
+from routes.knowledge_base import router as knowledge_base_router
 
 app = FastAPI()
 
@@ -31,6 +33,8 @@ app.add_middleware(
 app.include_router(admin_router, prefix="/admin", tags=["Admin"])
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
 app.include_router(workspaces_router, prefix="/workspaces", tags=["Workspaces"])
+app.include_router(chatbot_router, prefix="/chatbot", tags=["chatbot"])
+app.include_router(knowledge_base_router, prefix="/knowledge_base", tags=["Knowledge Base"])
 
 @app.get("/",tags=["Health Check"])
 def health():
