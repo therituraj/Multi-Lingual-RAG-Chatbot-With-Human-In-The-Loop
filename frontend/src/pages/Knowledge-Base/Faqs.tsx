@@ -15,6 +15,7 @@ import {
   FiCalendar as Calendar,
   FiTag as Tag
 } from "react-icons/fi";
+import Model from '../../Components/common/Models';
 
 // Types
 interface FAQ {
@@ -342,6 +343,8 @@ export default function FAQS() {
 
       {/* Modal */}
       {showModal && (
+        <>
+        <Model heading="hello"/>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-2xl rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
             <h3 className="mb-5 text-lg font-semibold text-gray-800 dark:text-white/90">
@@ -427,6 +430,7 @@ export default function FAQS() {
             </div>
           </div>
         </div>
+        </>
       )}
     </div>
   );

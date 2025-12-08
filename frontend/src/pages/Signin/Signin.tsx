@@ -192,7 +192,7 @@ function Signin() {
                             </div>
                         </div>
                     </div>
-
+                    {/* side column */}
                     <div className="bg-brand-950 relative hidden h-full w-full items-center lg:grid lg:w-[70%] dark:bg-white/5">
                         <div className="z-1 flex items-center justify-center">
                             {/* <!-- ===== Common Grid Shape Start ===== --> */}

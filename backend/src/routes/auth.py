@@ -121,7 +121,7 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
             "email": db_user.email,
             "full_name": db_user.full_name,
             "is_active": db_user.is_active,
-            "is_superuser": db_user.is_superuser
+            "have_workspace": db_user.have_workspaces
         }
     }
 

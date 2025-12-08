@@ -3,11 +3,27 @@ import { Outlet } from "react-router";
 import AppHeader from "./AppHeader";
 import Backdrop from "./Backdrop";
 import AppSidebar from "./AppSidebar";
+import { useEffect, useState } from "react";
+import { useAuthStore } from "./../../store/authStore";
+
+interface User{
+  have_workspace: boolean;
+}
 
 const LayoutContent: React.FC = () => {
   const { isExpanded, isHovered, isMobileOpen } = useSidebar();
+  const [have_workspace, setHaveWorkspace] = useState<boolean | undefined>(undefined);
+  // useEffect(()=>{
+  //     const user = useAuthStore((state) => state.user);
+    
+  //       console.log(user)
+  //       // if(!user.have_workspace){
+  //       //   setHaveWorkspace(user.have_workspace)
+  //       // }
+  // },[])
 
   return (
+    <>
     <div className="min-h-screen xl:flex">
       <div>
         <AppSidebar />
@@ -24,6 +40,7 @@ const LayoutContent: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

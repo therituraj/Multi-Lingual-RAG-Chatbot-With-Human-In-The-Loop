@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Logo from '../../Components/common/Logo';
 import { 
   FiMessageSquare, 
   FiGlobe, 
@@ -21,7 +22,7 @@ import {
 import grid_img from "./../../assets/grid-01.svg"
 import ThemeToggle from '../../Components/common/ThemeToggler';
 
-// Navigation Component
+// Navigation
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -47,10 +48,7 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 text-white font-bold text-lg shadow-lg">
-              V
-            </div>
-            <span className="text-xl font-bold text-gray-900 dark:text-white">Vidur</span>
+            <Logo variant="icon" size="md" useImage={true} />
           </div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -151,7 +149,7 @@ const Hero = () => {
           </h1>
 
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed">
-            Vidur is your intelligent multilingual chatbot that understands 5+ regional languages, 
+            NeuraLearn is your intelligent multilingual chatbot that understands 5+ regional languages, 
             processes documents instantly, and integrates seamlessly into your website or messaging platforms.
           </p>
 
@@ -226,7 +224,7 @@ const Features = () => {
     {
       icon: <FiFileText />,
       title: 'Document Intelligence',
-      description: 'Upload PDFs, docs, and FAQs. Vidur extracts and answers from your knowledge base instantly.',
+      description: 'Upload PDFs, docs, and FAQs. NeuraLearn extracts and answers from your knowledge base instantly.',
       color: 'from-purple-500 to-pink-500'
     },
     {
@@ -301,8 +299,8 @@ const HowItWorks = () => {
     {
       number: '01',
       icon: <FiUsers />,
-      title: 'Create Organization',
-      description: 'Sign up and create your organization in seconds. Invite team members and set permissions.'
+      title: 'Create Workspaces',
+      description: 'Sign up and create your workspace in seconds. Assign Role to team members and set permissions.'
     },
     {
       number: '02',
@@ -388,142 +386,6 @@ const HowItWorks = () => {
   );
 };
 
-// Pricing Section
-const Pricing = () => {
-  const plans = [
-    {
-      name: 'Starter',
-      price: '₹999',
-      period: '/month',
-      description: 'Perfect for small teams and educational institutions',
-      features: [
-        'Up to 1,000 conversations/month',
-        '3 languages supported',
-        '5 document uploads',
-        'Website embed',
-        'Email support',
-        'Basic analytics'
-      ],
-      popular: false
-    },
-    {
-      name: 'Professional',
-      price: '₹2,499',
-      period: '/month',
-      description: 'Ideal for growing organizations and campuses',
-      features: [
-        'Up to 10,000 conversations/month',
-        '5+ languages supported',
-        'Unlimited document uploads',
-        'Website + WhatsApp + Telegram',
-        'Priority support',
-        'Advanced analytics',
-        'Custom branding',
-        'API access'
-      ],
-      popular: true
-    },
-    {
-      name: 'Enterprise',
-      price: 'Custom',
-      period: '',
-      description: 'For large institutions with custom needs',
-      features: [
-        'Unlimited conversations',
-        'All languages supported',
-        'Dedicated infrastructure',
-        'All integrations',
-        '24/7 phone support',
-        'Custom AI training',
-        'SLA guarantee',
-        'Dedicated account manager'
-      ],
-      popular: false
-    }
-  ];
-
-  return (
-    <section id="pricing" className="py-24 bg-white dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Choose the plan that fits your needs. Upgrade or downgrade anytime.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="relative"
-            >
-              {plan.popular && (
-                <div className="absolute -top-4 left-0 right-0 flex justify-center">
-                  <span className="px-4 py-1 text-xs font-semibold text-white bg-brand-500 rounded-full shadow-lg">
-                    Most Popular
-                  </span>
-                </div>
-              )}
-              <div className={`h-full p-8 rounded-2xl border ${
-                plan.popular
-                  ? 'border-brand-500 dark:border-brand-600 shadow-xl shadow-brand-500/20'
-                  : 'border-gray-200 dark:border-gray-800'
-              } bg-white dark:bg-gray-800/50 hover:shadow-xl transition-all ${
-                plan.popular ? 'scale-105' : 'hover:-translate-y-1'
-              }`}>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  {plan.name}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-                  {plan.description}
-                </p>
-                <div className="mb-6">
-                  <span className="text-4xl font-bold text-gray-900 dark:text-white">
-                    {plan.price}
-                  </span>
-                  {plan.period && (
-                    <span className="text-gray-600 dark:text-gray-400">
-                      {plan.period}
-                    </span>
-                  )}
-                </div>
-                <button className={`w-full px-6 py-3 text-base font-semibold rounded-lg transition-all mb-8 ${
-                  plan.popular
-                    ? 'text-white bg-brand-500 hover:bg-brand-600 shadow-lg shadow-brand-500/30'
-                    : 'text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600'
-                }`}>
-                  {plan.name === 'Enterprise' ? 'Contact Sales' : 'Start Free Trial'}
-                </button>
-                <ul className="space-y-4">
-                  {plan.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-start gap-3">
-                      <FiCheck className="text-green-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 // CTA Section
 const CTA = () => {
@@ -538,18 +400,15 @@ const CTA = () => {
           className="text-center"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Ready to Transform Your Communication?
+            Ready to Transform Your Chatbot ?
           </h2>
           <p className="text-xl text-brand-50 mb-10 max-w-3xl mx-auto">
-            Join hundreds of organizations using Vidur to provide instant, multilingual support to their users.
+            Join hundreds of organizations using NeuraLearn to provide instant, multilingual support to their users.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button className="group px-8 py-4 text-base font-semibold text-brand-600 bg-white rounded-lg hover:bg-gray-50 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 inline-flex items-center gap-2">
-              Start Free Trial
+              Get Started for Free
               <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button className="px-8 py-4 text-base font-semibold text-white border-2 border-white/30 rounded-lg hover:bg-white/10 transition-all">
-              Schedule Demo
             </button>
           </div>
         </motion.div>
@@ -566,16 +425,16 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 text-white font-bold text-lg">
-                V
-              </div>
-              <span className="text-xl font-bold text-white">Vidur</span>
+              <div className="flex items-center gap-2">
+              <Logo variant="icon" size="md" useImage={true} />
+          </div>
+
             </div>
             <p className="text-sm mb-4">
               Breaking language barriers with intelligent, multilingual chatbots.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="hover:text-brand-400 transition-colors">
+              <a href="mailto:neuralearnai@gmail.com" className="hover:text-brand-400 transition-colors">
                 <FiMail size={20} />
               </a>
             </div>
@@ -608,7 +467,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="pt-8 border-t border-gray-800 text-center text-sm">
-        <p>© {new Date().getFullYear()} Vidur. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} NeuraLearn. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -623,7 +482,6 @@ const Home = () => {
       <Hero />
       <Features />
       <HowItWorks />
-      <Pricing />
       <CTA />
       <Footer />
     </div>

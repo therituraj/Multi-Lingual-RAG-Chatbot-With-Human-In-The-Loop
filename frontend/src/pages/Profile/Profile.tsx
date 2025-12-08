@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Breadcrumb from '../../Components/common/BreadCrumb';
+import { useAuthStore } from "./../../store/authStore";
 
 export const Profile = () => {
+
+  const user = useAuthStore((state) => state.user);
+  useEffect(()=>{
+    console.log(user)
+  },[])
+
   return (
     <>
     
