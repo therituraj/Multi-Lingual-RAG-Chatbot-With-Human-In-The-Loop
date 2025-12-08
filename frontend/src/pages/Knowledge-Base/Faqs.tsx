@@ -68,7 +68,7 @@ export default function FAQS() {
     isPublished: true
   });
 
-  const categories = ['Account', 'Billing', 'Technical', 'General', 'Support'];
+  const categories = ['Account', 'Billing', 'Technical', 'General', 'Support', 'Other'];
 
   // Create FAQ mutation
   const createMutation = useMutation({
