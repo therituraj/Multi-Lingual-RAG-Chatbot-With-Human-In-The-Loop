@@ -48,8 +48,7 @@ export default function FAQS() {
   const queryClient = useQueryClient();
   const { currentWorkspace } = useAuthStore();
   const currentWorkspaceId = currentWorkspace?.id || '';
-
-  // Fetch FAQs for current workspace
+  console.log(currentWorkspaceId)
   const { data: faqs = [], isLoading, isError } = useQuery({
     queryKey: ['faqs', currentWorkspaceId],
     queryFn: () => getFAQs(currentWorkspaceId),
@@ -69,7 +68,7 @@ export default function FAQS() {
     isPublished: true
   });
 
-  const categories = ['Account', 'Billing', 'Technical', 'General', 'Support'];
+  const categories = ['Account', 'Billing', 'Technical', 'General', 'Support', 'Other'];
 
   // Create FAQ mutation
   const createMutation = useMutation({
@@ -115,6 +114,7 @@ export default function FAQS() {
   const togglePublishMutation = useMutation({
     mutationFn: toggleFAQPublish,
     onSuccess: () => {
+      console.log("toogle get hit")
       queryClient.invalidateQueries({ queryKey: ['faqs', currentWorkspaceId] });
     },
     onError: (error) => {
@@ -189,6 +189,7 @@ export default function FAQS() {
   };
 
   const togglePublish = (id: string) => {
+    console.log(id)
     togglePublishMutation.mutate(id);
   };
 
@@ -351,6 +352,7 @@ export default function FAQS() {
                                 <Tag size={12} />
                                 {faq.category}
                               </span>
+
                               <span className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium ${
                                 faq.isPublished 
                                   ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400'
@@ -359,6 +361,7 @@ export default function FAQS() {
                                 {faq.isPublished ? <Eye size={12} /> : <EyeOff size={12} />}
                                 {faq.isPublished ? 'Published' : 'Draft'}
                               </span>
+
                               <span className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                                 <Eye size={12} />
                                 {faq.views} views
@@ -391,7 +394,7 @@ export default function FAQS() {
                           }`}
                         >
                           {faq.isPublished ? <EyeOff size={16} /> : <Eye size={16} />}
-                          {faq.isPublished ? 'Unpublish' : 'Publish'}
+                          {faq.isPublished ? "Unpublish"  : "Publish"}
                         </button>
                         <button
                           onClick={() => handleEdit(faq)}

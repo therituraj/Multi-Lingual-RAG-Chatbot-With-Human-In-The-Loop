@@ -5,7 +5,7 @@ interface FAQ {
   question: string;
   answer: string;
   category: string;
-  isPublished: boolean;
+  isPublished: boolean | string;
   views: number;
   createdAt: string;
   updatedAt: string;
