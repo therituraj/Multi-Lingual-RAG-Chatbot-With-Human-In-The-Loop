@@ -29,9 +29,9 @@ export default function UserDropdown() {
     mutationFn: logout,
     onSuccess: () => {
       // clear state + token
+      console.log("logout called")
       setUser(null);
       localStorage.removeItem("accessToken");
-
       toast.success("Logged out successfully");
 
       // redirect to login

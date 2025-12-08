@@ -3,110 +3,131 @@ import {
   FiTrash2 as Trash2,
   FiPlus as Plus,
   FiEdit2 as Edit2,
-  FiMessageSquare as MessageSquare,
-  FiUsers as Users,
-  FiSettings as Settings,
-  FiUpload as Upload,
   FiCpu as Bot
 } from "react-icons/fi";
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Breadcrumb from '../../Components/common/BreadCrumb';
+import { 
+  getWorkspaces, 
+  createWorkspace, 
+  deleteSingleWorkspace 
+} from './../../api/workspace/workspace'
 
 // Types
 interface Workspace {
   id: string;
   name: string;
-  description: string;
-  chatbotName: string;
-  isActive: boolean;
-  createdAt: string;
+  avatar: string;
+  user_id: string;
 }
 
-interface Member {
-  id: string;
+interface WorkspaceFormData {
   name: string;
-  email: string;
-  role: 'document_uploader' | 'query_resolver';
-  status: 'active' | 'pending';
-  invitedAt: string;
-  accessLink?: string;
 }
 
-// Workspace Settings Component
 export const WorkspaceSettings = () => {
-  const [workspaces, setWorkspaces] = useState<Workspace[]>([
-    {
-      id: '1',
-      name: 'Customer Support',
-      description: 'Main customer support chatbot workspace',
-      chatbotName: 'SupportBot Alpha',
-      isActive: true,
-      createdAt: '2024-01-15'
-    },
-    {
-      id: '2',
-      name: 'Sales Assistant',
-      description: 'Sales inquiry and product information',
-      chatbotName: 'SalesBot Pro',
-      isActive: false,
-      createdAt: '2024-02-20'
-    }
-  ]);
+  const queryClient = useQueryClient();
+  
+  // Fetch workspaces
+  const { data: workspaces = [], isLoading, isError } = useQuery({
+    queryKey: ['workspaces'],
+    queryFn: getWorkspaces
+  });
 
   const [showModal, setShowModal] = useState(false);
   const [editingWorkspace, setEditingWorkspace] = useState<Workspace | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    description: '',
-    chatbotName: ''
+  const [formData, setFormData] = useState<WorkspaceFormData>({
+    name: ''
+  });
+
+  // Create workspace mutation
+  const createMutation = useMutation({
+    mutationFn: createWorkspace,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workspaces'] });
+      setShowModal(false);
+      setFormData({ name: '' });
+    },
+    onError: (error) => {
+      console.error('Error creating workspace:', error);
+      alert('Failed to create workspace. Please try again.');
+    }
+  });
+
+  // Delete workspace mutation
+  const deleteMutation = useMutation({
+    mutationFn: deleteSingleWorkspace,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workspaces'] });
+    },
+    onError: (error) => {
+      console.error('Error deleting workspace:', error);
+      alert('Failed to delete workspace. Please try again.');
+    }
   });
 
   const handleAdd = () => {
     setEditingWorkspace(null);
-    setFormData({ name: '', description: '', chatbotName: '' });
+    setFormData({ name: '' });
     setShowModal(true);
   };
 
   const handleEdit = (workspace: Workspace) => {
     setEditingWorkspace(workspace);
     setFormData({
-      name: workspace.name,
-      description: workspace.description,
-      chatbotName: workspace.chatbotName
+      name: workspace.name
     });
     setShowModal(true);
   };
 
   const handleSave = () => {
-    if (editingWorkspace) {
-      setWorkspaces(workspaces.map(w => 
-        w.id === editingWorkspace.id 
-          ? { ...w, ...formData }
-          : w
-      ));
-    } else {
-      const newWorkspace: Workspace = {
-        id: Date.now().toString(),
-        ...formData,
-        isActive: false,
-        createdAt: new Date().toISOString().split('T')[0]
-      };
-      setWorkspaces([...workspaces, newWorkspace]);
+    if (!formData.name.trim()) {
+      alert('Please enter a workspace name');
+      return;
     }
-    setShowModal(false);
+
+    if (editingWorkspace) {
+      // Note: You'll need to add an update endpoint in your API
+      alert('Update functionality needs an API endpoint');
+    } else {
+      createMutation.mutate({ name: formData.name });
+    }
   };
 
   const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this workspace?')) {
-      setWorkspaces(workspaces.filter(w => w.id !== id));
+      deleteMutation.mutate(id);
     }
   };
 
-  const handleSetActive = (id: string) => {
-    setWorkspaces(workspaces.map(w => ({
-      ...w,
-      isActive: w.id === id
-    })));
-  };
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="">
+        <Breadcrumb pageTitle='Workspace Settings' pageDesc='manage your workspaces and associated chatbots'/>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+          <div className="flex items-center justify-center py-12">
+            <div className="text-gray-500 dark:text-gray-400">Loading workspaces...</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (isError) {
+    console.log(isError)
+    return (
+      <div className="">
+        <Breadcrumb pageTitle='Workspace Settings' pageDesc='manage your workspaces and associated chatbots'/>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/[0.03]">
+          <div className="flex items-center justify-center py-12">
+            <div className="text-red-500">Failed to load workspaces. Please try again.</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="">
@@ -120,7 +141,8 @@ export const WorkspaceSettings = () => {
           </h3>
           <button
             onClick={handleAdd}
-            className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
+            disabled={createMutation.isPending}
+            className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
           >
             <Plus size={18} />
             Add Workspace
@@ -128,81 +150,91 @@ export const WorkspaceSettings = () => {
         </div>
 
         {/* Workspaces List */}
-        <div className="space-y-4">
-          {workspaces.map((workspace) => (
-            <div
-              key={workspace.id}
-              className="rounded-2xl border border-gray-200 p-5 lg:p-6 dark:border-gray-800"
+        {workspaces.length === 0 ? (
+          <div className="rounded-2xl border border-gray-200 p-12 text-center dark:border-gray-800">
+            <Bot size={48} className="mx-auto mb-4 text-gray-400" />
+            <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white/90">
+              No workspaces yet
+            </h3>
+            <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+              Get started by creating your first workspace
+            </p>
+            <button
+              onClick={handleAdd}
+              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
             >
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                <div className="flex-1">
-                  <div className="mb-3 flex items-center gap-3">
-                    <h4 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-                      {workspace.name}
-                    </h4>
-                    {workspace.isActive && (
-                      <span className="inline-flex items-center rounded-md bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-500/10 dark:text-green-400">
-                        Active
-                      </span>
-                    )}
-                  </div>
-                  
-                  <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
-                    {workspace.description}
-                  </p>
+              <Plus size={18} />
+              Create Workspace
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {workspaces.map((workspace) => (
+              <div
+                key={workspace.id}
+                className="rounded-2xl border border-gray-200 p-5 lg:p-6 dark:border-gray-800"
+              >
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="flex-1">
+                    <div className="mb-3 flex items-center gap-3">
+                      {workspace.avatar && (
+                          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-brand-500 text-xs font-semibold text-white">
+                          {workspace.avatar}
+                        </div>
+                        // <img 
+                        //   src={workspace.avatar} 
+                        //   alt={workspace.name}
+                        //   className="h-10 w-10 rounded-lg object-cover"
+                        // />
+                      )}
+                      <h4 className="text-lg font-semibold text-gray-800 dark:text-white/90">
+                        {workspace.name}
+                      </h4>
+                    </div>
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div>
-                      <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
-                        Associated Chatbot
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <Bot size={16} className="text-gray-500 dark:text-gray-400" />
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <div>
+                        <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
+                          Workspace ID
+                        </p>
                         <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                          {workspace.chatbotName}
+                          {workspace.id}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
+                          Owner ID
+                        </p>
+                        <p className="text-sm font-medium text-gray-800 dark:text-white/90">
+                          {workspace.user_id}
                         </p>
                       </div>
                     </div>
-
-                    <div>
-                      <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
-                        Created On
-                      </p>
-                      <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                        {new Date(workspace.createdAt).toLocaleDateString()}
-                      </p>
-                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {!workspace.isActive && (
+                  <div className="flex flex-wrap gap-2">
                     <button
-                      onClick={() => handleSetActive(workspace.id)}
+                      onClick={() => handleEdit(workspace)}
                       className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
                     >
-                      Set Active
+                      <Edit2 size={16} />
+                      Edit
                     </button>
-                  )}
-                  <button
-                    onClick={() => handleEdit(workspace)}
-                    className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
-                  >
-                    <Edit2 size={16} />
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleDelete(workspace.id)}
-                    className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-red-300 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-900 dark:bg-red-950/20 dark:text-red-400 dark:hover:bg-red-950/30"
-                  >
-                    <Trash2 size={16} />
-                    Delete
-                  </button>
+                    <button
+                      onClick={() => handleDelete(workspace.id)}
+                      disabled={deleteMutation.isPending}
+                      className="shadow-theme-xs flex items-center justify-center gap-2 rounded-md border border-red-300 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:border-red-900 dark:bg-red-950/20 dark:text-red-400 dark:hover:bg-red-950/30"
+                    >
+                      <Trash2 size={16} />
+                      {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Modal */}
@@ -221,35 +253,10 @@ export const WorkspaceSettings = () => {
                 <input
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => setFormData({ name: e.target.value })}
                   className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 focus:border-blue-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white/90"
                   placeholder="Enter workspace name"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Description
-                </label>
-                <textarea
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 focus:border-blue-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white/90"
-                  placeholder="Enter description"
-                  rows={3}
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Chatbot Name
-                </label>
-                <input
-                  type="text"
-                  value={formData.chatbotName}
-                  onChange={(e) => setFormData({ ...formData, chatbotName: e.target.value })}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 focus:border-blue-500 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white/90"
-                  placeholder="Enter chatbot name"
+                  autoFocus
                 />
               </div>
             </div>
@@ -257,15 +264,22 @@ export const WorkspaceSettings = () => {
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowModal(false)}
-                className="flex-1 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03]"
+                disabled={createMutation.isPending}
+                className="flex-1 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03]"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSave}
-                className="flex-1 rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                disabled={createMutation.isPending}
+                className="flex-1 rounded-md bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-500 dark:hover:bg-blue-600"
               >
-                {editingWorkspace ? 'Update' : 'Create'}
+                {createMutation.isPending 
+                  ? 'Creating...' 
+                  : editingWorkspace 
+                    ? 'Update' 
+                    : 'Create'
+                }
               </button>
             </div>
           </div>

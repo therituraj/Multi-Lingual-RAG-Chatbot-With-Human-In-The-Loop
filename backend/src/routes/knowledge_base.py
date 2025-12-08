@@ -4,7 +4,6 @@ router = APIRouter()
 
 @router.post("/faqs")
 async def faqs(faq: Faqs):
-    
     return {"response":"faqs created successfully"}
 
 @router.put("/faqs")

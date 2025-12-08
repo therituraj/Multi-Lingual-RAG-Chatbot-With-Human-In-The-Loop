@@ -3,7 +3,6 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import os
 
-# Database URL for Docker container
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://postgres:example@localhost:5432/authdb"

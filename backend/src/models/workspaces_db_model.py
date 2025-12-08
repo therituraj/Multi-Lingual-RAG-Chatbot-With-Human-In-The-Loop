@@ -11,7 +11,7 @@ class WorkspaceDB(Base):
     name = Column(String, nullable=False)
     avatar = Column(String, nullable=True)
 
-    # Relationship → user can have many workspaces
+    # Relationship user can have many workspaces
     user_id = Column(String, ForeignKey("users.id"), nullable=False)
 
     created_at = Column(DateTime, default=datetime.utcnow)

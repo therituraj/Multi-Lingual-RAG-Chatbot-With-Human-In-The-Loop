@@ -166,45 +166,6 @@ export const KnowledgeBase: React.FC = () => {
           <Globe className="h-8 w-8 text-brand-500" />
         </div>
 
-        {/* Language Selection */}
-        <div className="mb-6 rounded-2xl border border-gray-200 p-5 dark:border-gray-800">
-          <div className="mb-4 flex items-center gap-2">
-            <Languages className="h-5 w-5 text-gray-500 dark:text-gray-400" />
-            <h4 className="font-semibold text-gray-800 dark:text-white/90">Language Settings</h4>
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Document Language
-              </label>
-              <select
-                value={selectedLanguage}
-                onChange={(e) => setSelectedLanguage(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white/90"
-              >
-                {languages.map(lang => (
-                  <option key={lang.code} value={lang.code}>{lang.name}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Category
-              </label>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white/90"
-              >
-                <option value="">Select category</option>
-                {categories.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
         {/* Tags */}
         <div className="mb-6 rounded-2xl border border-gray-200 p-5 dark:border-gray-800">
           <h4 className="mb-4 font-semibold text-gray-800 dark:text-white/90">Tags</h4>

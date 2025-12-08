@@ -45,6 +45,7 @@ def decode_token(token: str) -> Optional[dict]:
     """Decode and verify a JWT token"""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        print("payload",payload)
         return payload
     except JWTError:
         return None
@@ -63,10 +64,10 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
-            headers={"WWW-Authenticate": "Bearer"},
+            headers={"WWW-Authenticate": "Bearer","payload":payload}
         )
 
-    user_id: str = payload.get("sub")
+    user_id: str = payload.get("user_id")
 
     if not user_id:
         raise HTTPException(
