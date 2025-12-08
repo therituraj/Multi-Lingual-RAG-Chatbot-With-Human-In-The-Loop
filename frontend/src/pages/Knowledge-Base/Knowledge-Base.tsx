@@ -55,46 +55,16 @@ export const KnowledgeBase: React.FC = () => {
   const [selectedOrg, setSelectedOrg] = useState<Organization | null>(null);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState('auto');
-  const [selectedCategory, setSelectedCategory] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const languages = [
-    { code: 'auto', name: 'Auto-detect' },
-    { code: 'en', name: 'English' },
-    { code: 'es', name: 'Spanish' },
-    { code: 'fr', name: 'French' },
-    { code: 'de', name: 'German' },
-    { code: 'zh', name: 'Chinese' },
-    { code: 'ja', name: 'Japanese' },
-    { code: 'ko', name: 'Korean' },
-    { code: 'ar', name: 'Arabic' },
-    { code: 'hi', name: 'Hindi' },
-    { code: 'pt', name: 'Portuguese' },
-    { code: 'ru', name: 'Russian' },
-    { code: 'it', name: 'Italian' }
-  ];
-
-  const categories = [
-    'Technical Documentation',
-    'User Guides',
-    'Legal Documents',
-    'Marketing Materials',
-    'Research Papers',
-    'Training Materials',
-    'Other'
-  ];
-
   useEffect(() => {
-    const storedOrgId = localStorage.getItem('selectedOrganization');
-    if (storedOrgId) {
+    const workspaceId = localStorage.getItem('selectedWorkspaceId');
+    if (workspaceId) {
       setSelectedOrg({
-        id: storedOrgId,
-        name: 'Selected Organization',
-        avatar: 'SO'
+        id: workspaceId,
       });
     }
   }, []);

@@ -181,11 +181,6 @@ export const WorkspaceSettings = () => {
                           <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-brand-500 text-xs font-semibold text-white">
                           {workspace.avatar}
                         </div>
-                        // <img 
-                        //   src={workspace.avatar} 
-                        //   alt={workspace.name}
-                        //   className="h-10 w-10 rounded-lg object-cover"
-                        // />
                       )}
                       <h4 className="text-lg font-semibold text-gray-800 dark:text-white/90">
                         {workspace.name}
