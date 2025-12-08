@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Boolean, Integer, DateTime
+from sqlalchemy import Column, String, Boolean, Integer, DateTime, ForeignKey
 from utils.get_db import Base
 from datetime import datetime
 import uuid
@@ -10,8 +10,12 @@ class FaqDB(Base):
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     question = Column(String, nullable=False)
     answer = Column(String, nullable=False)
+    category = Column(String, nullable=False)
     is_published = Column(Boolean, default=False)
-    created_at = Column(DateTime, default=datetime.astimezone)
-    updated_at = Column(DateTime, default=datetime.astimezone, onupdate=datetime.astimezone)
-    user_id = relationship("UserDB", back_populates="faqs", cascade="all, delete")
-    workspaces = relationship("WorkspaceDB", back_populates="user", cascade="all, delete")
+    views = Column(Integer, default=0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    workspace_id = Column(String, ForeignKey("workspaces.id"), nullable=False)
+
+    workspace = relationship("WorkspaceDB", back_populates="faqs")

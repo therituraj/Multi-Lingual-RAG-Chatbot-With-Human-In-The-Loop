@@ -16,5 +16,5 @@ class WorkspaceDB(Base):
 
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-
+    faqs = relationship("FaqDB", back_populates="workspace")
     user = relationship("UserDB", back_populates="workspaces")

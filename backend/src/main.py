@@ -10,7 +10,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"],  # frontend
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -34,7 +34,7 @@ app.include_router(admin_router, prefix="/admin", tags=["Admin"])
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
 app.include_router(workspaces_router, prefix="/workspaces", tags=["Workspaces"])
 app.include_router(chatbot_router, prefix="/chatbot", tags=["chatbot"])
-app.include_router(knowledge_base_router, prefix="/knowledge_base", tags=["Knowledge Base"])
+app.include_router(knowledge_base_router, tags=["Knowledge Base"])
 
 @app.get("/",tags=["Health Check"])
 def health():
