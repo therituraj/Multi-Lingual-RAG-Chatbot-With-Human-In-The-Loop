@@ -23,7 +23,6 @@ const navItems: NavItem[] = [
     icon: <PiGlobeLight />,
     subItems: [
       { name: "Workspaces Settings", path: "/workspaces", pro: false },
-      { name: "Manage Flows", path: "/flows", pro: false },
     ],
   },
   {
@@ -32,6 +31,7 @@ const navItems: NavItem[] = [
     subItems: [
       { name: "Knowledge Base", path: "/knowledge-base", pro: false },
       { name: "Documents", path: "/documents", pro: false },
+      { name: "Website", path: "/website", pro: false },
       { name: "FAQ's", path: "/faqs", pro: false },
     ],
   },
@@ -39,18 +39,7 @@ const navItems: NavItem[] = [
     name: "Integrations",
     icon: <PiCodeLight />,
     subItems: [
-      { name: "Integrations", path: "/integration", pro: false },
-      { name: "API Keys", path: "/api-key", pro: false },
-      { name: "Channels", path: "/channels", pro: false },
-    ],
-  },
-  {
-    icon: <TbMessageChatbot />,
-    name: "Chatbot Settings",
-    path: "/chatbot",
-    subItems: [
-      { name: "Ui Settings", path: "/ui", pro: false },
-      { name: "Instructions", path: "/instructions", pro: false },
+      { name: "Integrations", path: "/integration", pro: false }
     ],
   },
   {

@@ -1,13 +1,13 @@
 // chatbot-widget.js
 // Place this file in: frontend/public/chatbot-widget.js
-// This is a standalone widget that can be embedded on any website
+// Standalone embeddable chatbot widget
 
-(function() {
+(function () {
   'use strict';
 
   // Get configuration from window object
   const config = window.chatbotConfig;
-  
+
   if (!config) {
     console.error('Chatbot Error: window.chatbotConfig not found. Please include config before loading widget.');
     return;
@@ -23,61 +23,74 @@
     constructor() {
       this.apiKey = config.apiKey;
       this.chatbotId = config.chatbotId;
-      this.baseUrl = config.baseUrl;
+      this.baseUrl = config.baseUrl.replace(/\/$/, ''); // Remove trailing slash
       this.sessionId = this.getOrCreateSessionId();
       this.isOpen = false;
       this.uiConfig = null;
       this.isLoading = false;
       this.messageHistory = [];
-      
+      this.workspaceId = null;
+
       this.init();
     }
 
-    // Get or create session ID (persists in localStorage)
+    // Get or create session ID (persists in sessionStorage for this tab)
     getOrCreateSessionId() {
       const storageKey = `chatbot_session_${this.chatbotId}`;
-      let sessionId = localStorage.getItem(storageKey);
-      
+      let sessionId = sessionStorage.getItem(storageKey);
+
       if (!sessionId) {
         sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-        localStorage.setItem(storageKey, sessionId);
+        sessionStorage.setItem(storageKey, sessionId);
       }
-      
+
       return sessionId;
     }
 
     // Initialize widget
     async init() {
       try {
-        // Fetch UI configuration from backend
+        // Fetch UI configuration and workspace info from backend
         await this.fetchConfig();
-        
+
         // Create widget DOM elements
         this.createWidget();
-        
+
         // Attach event listeners
         this.attachEventListeners();
-        
+
         // Load chat history if exists
         this.loadChatHistory();
-        
+
         console.log('Chatbot widget initialized successfully');
       } catch (error) {
         console.error('Chatbot initialization error:', error);
+        // Still create widget with default config
+        this.uiConfig = this.getDefaultConfig();
+        this.createWidget();
+        this.attachEventListeners();
       }
     }
 
     // Fetch UI configuration from API
     async fetchConfig() {
       try {
-        const response = await fetch(`${this.baseUrl}/chatbot/config/${this.apiKey}`);
-        
+        // Fixed URL: /widget/config/{apiKey}
+        const response = await fetch(`${this.baseUrl}/widget/config/${this.apiKey}`);
+        console.log(response);
         if (!response.ok) {
           throw new Error('Failed to fetch chatbot configuration');
         }
-        
+
         const data = await response.json();
+        console.log(data)
         this.uiConfig = data.ui_config || this.getDefaultConfig();
+        this.workspaceId = data.workspace_id;
+
+        console.log('Chatbot config loaded:', {
+          workspace: this.workspaceId,
+          botName: this.uiConfig.botName
+        });
       } catch (error) {
         console.error('Error fetching config:', error);
         this.uiConfig = this.getDefaultConfig();
@@ -92,7 +105,8 @@
         fontFamily: 'system-ui, -apple-system, sans-serif',
         borderRadius: '12px',
         position: 'bottom-right',
-        botName: 'Chat Support'
+        botName: 'Chat Support',
+        welcomeMessage: '👋 Hi! How can I help you today?'
       };
     }
 
@@ -100,16 +114,22 @@
     createWidget() {
       // Inject CSS styles
       this.injectStyles();
-      
+
       // Create floating button
       this.createButton();
-      
+
       // Create chat container
       this.createContainer();
     }
 
     // Inject CSS styles into page
     injectStyles() {
+      // Remove existing styles if any
+      const existingStyle = document.getElementById('chatbot-widget-styles');
+      if (existingStyle) {
+        existingStyle.remove();
+      }
+
       const style = document.createElement('style');
       style.id = 'chatbot-widget-styles';
       style.textContent = `
@@ -373,7 +393,7 @@
           }
         }
       `;
-      
+
       document.head.appendChild(style);
     }
 
@@ -387,7 +407,7 @@
           <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
         </svg>
       `;
-      
+
       document.body.appendChild(button);
       this.button = button;
     }
@@ -403,7 +423,7 @@
         </div>
         <div class="chatbot-messages">
           <div class="chatbot-welcome">
-            👋 Hi! How can I help you today?
+            ${this.uiConfig.welcomeMessage || '👋 Hi! How can I help you today?'}
           </div>
         </div>
         <div class="chatbot-input-container">
@@ -416,9 +436,9 @@
           <button class="chatbot-send">Send</button>
         </div>
       `;
-      
+
       document.body.appendChild(container);
-      
+
       this.container = container;
       this.messagesDiv = container.querySelector('.chatbot-messages');
       this.input = container.querySelector('.chatbot-input');
@@ -431,7 +451,7 @@
       this.button.addEventListener('click', () => this.toggleWidget());
       this.closeButton.addEventListener('click', () => this.toggleWidget());
       this.sendButton.addEventListener('click', () => this.sendMessage());
-      
+
       this.input.addEventListener('keypress', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
@@ -443,28 +463,38 @@
     // Toggle widget open/close
     toggleWidget() {
       this.isOpen = !this.isOpen;
-      this.container.classList.toggle('open');
-      
+
       if (this.isOpen) {
+        this.container.style.display = 'flex';
+        // Add class after a small delay to trigger transition
+        setTimeout(() => this.container.classList.add('open'), 10);
         this.input.focus();
+      } else {
+        this.container.classList.remove('open');
+        // Wait for animation to finish before hiding
+        setTimeout(() => {
+          if (!this.isOpen) this.container.style.display = 'none';
+        }, 300);
       }
     }
 
     // Add message to chat
     addMessage(message, role) {
-      // Remove welcome message if exists
-      const welcome = this.messagesDiv.querySelector('.chatbot-welcome');
-      if (welcome) {
-        welcome.remove();
+      // Remove welcome message if exists and it's the first user message
+      if (role === 'user') {
+        const welcome = this.messagesDiv.querySelector('.chatbot-welcome');
+        if (welcome) {
+          welcome.remove();
+        }
       }
-      
+
       const messageDiv = document.createElement('div');
       messageDiv.className = `chatbot-message ${role}`;
       messageDiv.textContent = message;
-      
+
       this.messagesDiv.appendChild(messageDiv);
       this.scrollToBottom();
-      
+
       // Save to history
       this.messageHistory.push({ message, role });
       this.saveChatHistory();
@@ -481,10 +511,10 @@
           <span></span>
         </div>
       `;
-      
+
       this.messagesDiv.appendChild(typingDiv);
       this.scrollToBottom();
-      
+
       return typingDiv;
     }
 
@@ -496,57 +526,60 @@
     // Send message to API
     async sendMessage() {
       const message = this.input.value.trim();
-      
+
       if (!message || this.isLoading) {
         return;
       }
-      
+
       // Add user message
       this.addMessage(message, 'user');
       this.input.value = '';
       this.isLoading = true;
       this.sendButton.disabled = true;
-      
+
       // Show typing indicator
       const typingIndicator = this.showTypingIndicator();
-      
+
       try {
         // Collect metadata
         const metadata = {
           origin_url: window.location.href,
           referrer: document.referrer || 'direct',
           user_agent: navigator.userAgent,
-          ip_address: await this.getClientIP(),
           screen_resolution: `${window.screen.width}x${window.screen.height}`,
           language: navigator.language
         };
-        
+
         // Send request to backend
         const response = await fetch(`${this.baseUrl}/chatbot/chat`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            // 'X-API-Key': this.apiKey
+            'X-API-Key': this.apiKey
           },
           body: JSON.stringify({
             message: message,
-            // session_id: this.sessionId,
-            // metadata: metadata
+            session_id: this.sessionId,
+            workspace_id: this.workspaceId || this.chatbotId, // Use chatbotId as fallback workspace_id logic if needed, but backend handles mapping via API Key often? No, backend expects 'workspace_id' in body usually OR gets it from API Key?
+            // Actually, backend /chatbot/chat uses API Key to find widget, then widget has workspace_id
+            // But validation in backend: if api_key, it finds widget.
+            // Request body 'workspace_id' is required by ChatRequest schema.
+            // So we need to ensure we pass it.
+            // fetchConfig sets this.workspaceId.
           })
         });
-        console.log(response)
-        // Remove typing indicator
-        typingIndicator.remove();
-        
+
+        // Wait for response
         if (!response.ok) {
-          throw new Error(`API error: ${response.status}`);
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.detail || `API error: ${response.status}`);
         }
-        
+
         const data = await response.json();
-        
-        // Add assistant response
+        console.log(data)
+        typingIndicator.remove();
         this.addMessage(data.response, 'assistant');
-        
+
       } catch (error) {
         console.error('Chat error:', error);
         typingIndicator.remove();
@@ -558,47 +591,36 @@
       }
     }
 
-    // Get client IP address
-    async getClientIP() {
-      try {
-        const response = await fetch('https://api.ipify.org?format=json');
-        const data = await response.json();
-        return data.ip;
-      } catch (error) {
-        return 'unknown';
-      }
-    }
-
-    // Save chat history to localStorage
+    // Save chat history to sessionStorage
     saveChatHistory() {
       const storageKey = `chatbot_history_${this.chatbotId}`;
       try {
-        localStorage.setItem(storageKey, JSON.stringify(this.messageHistory));
+        sessionStorage.setItem(storageKey, JSON.stringify(this.messageHistory));
       } catch (error) {
         console.error('Error saving chat history:', error);
       }
     }
 
-    // Load chat history from localStorage
+    // Load chat history from sessionStorage
     loadChatHistory() {
       const storageKey = `chatbot_history_${this.chatbotId}`;
       try {
-        const history = localStorage.getItem(storageKey);
+        const history = sessionStorage.getItem(storageKey);
         if (history) {
           this.messageHistory = JSON.parse(history);
-          
+
           // Display history
           if (this.messageHistory.length > 0) {
             const welcome = this.messagesDiv.querySelector('.chatbot-welcome');
             if (welcome) welcome.remove();
-            
+
             this.messageHistory.forEach(({ message, role }) => {
               const messageDiv = document.createElement('div');
               messageDiv.className = `chatbot-message ${role}`;
               messageDiv.textContent = message;
               this.messagesDiv.appendChild(messageDiv);
             });
-            
+
             this.scrollToBottom();
           }
         }

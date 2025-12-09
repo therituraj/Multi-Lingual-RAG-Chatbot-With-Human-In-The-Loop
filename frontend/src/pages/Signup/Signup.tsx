@@ -4,7 +4,7 @@ import { signUp } from "./../../api/auth/auth";
 import { signupSchema } from "./../../schema/authSchema";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-
+import Logo from "../../Components/common/Logo.tsx";
 import { Link } from "react-router-dom"
 import grid_img from "./../../assets/grid-01.svg"
 import ThemeToggler from "../../Components/common/ThemeToggler.tsx"
@@ -200,7 +200,8 @@ function Signup() {
 
                             <div className="flex max-w-xs flex-col items-center">
                                 <a href="index.html" className="mb-4 block">
-                                    <img src="src/images/logo/auth-logo.svg" alt="Logo" />
+                                <Logo useImage theme="dark" size="lg"/>
+                                
                                 </a>
                                 <p className="text-center text-gray-400 dark:text-white/60">
                                     chatbot as a service

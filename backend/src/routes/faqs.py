@@ -4,7 +4,7 @@ from typing import List
 
 from utils.get_db import get_db
 from utils.auth import get_current_user
-from models.knowledge_base import FaqsCreate, FaqsUpdate, FaqsResponse
+from models.faqs import FaqsCreate, FaqsUpdate, FaqsResponse
 from services.knowledge_base.faqs import (
     create_faq, get_faqs, get_faq, update_faq, delete_faq, toggle_publish
 )
@@ -22,7 +22,10 @@ async def create_new_faq(
     # Assuming user has access to that workspace. 
     # For now, pass worspace_id from payload explicitly.
     # Frontend FaqsCreate uses workspace_id from payload.
-    return create_faq(db, faq, faq.workspace_id) # The schema does not have workspace_id, we need to add it to FaqsCreate if frontend sends it. 
+    
+    return create_faq(db, faq, faq.workspace_id)
+
+    # The schema does not have workspace_id, we need to add it to FaqsCreate if frontend sends it. 
     # Wait, lets check frontend TS again.
     # Frontend: interface CreateFAQData { ... workspace_id: string; }
     # My python schema FaqsCreate(FaqsBase) didn't add workspace_id. I missed that in the schema update step.

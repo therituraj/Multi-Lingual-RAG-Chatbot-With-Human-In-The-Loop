@@ -18,3 +18,9 @@ class WorkspaceDB(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     faqs = relationship("FaqDB", back_populates="workspace")
     user = relationship("UserDB", back_populates="workspaces")
+    knowledge_base_files = relationship("KnowledgeBase", back_populates="workspace", cascade="all, delete-orphan")
+    chatbot_widgets = relationship(
+        "ChatbotWidgetDB",
+        back_populates="workspace",
+        cascade="all, delete-orphan"
+    )   

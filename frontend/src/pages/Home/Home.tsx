@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-
+import chatbot from "./../../assets/chatbot.png"
 import Logo from '../../Components/common/Logo';
 import { 
   FiMessageSquare, 
@@ -49,7 +49,10 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
-            <Logo variant="icon" size="md" useImage={true} />
+            <Link to="/">
+              <Logo size="md" useImage/>
+            </Link>
+              
           </div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -136,7 +139,7 @@ const FloatingChatButton = ({ onClick, isOpen }) => {
   return (
     <motion.button
       onClick={onClick}
-      className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-2xl flex items-center justify-center z-50 hover:shadow-purple-500/50 transition-shadow"
+      className="fixed bottom-8 right-8 w-16 h-16 bg-brand-500 rounded-full shadow-2xl flex items-center justify-center z-50 hover:bg-brand-500/50 transition-shadow"
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
       animate={isOpen ? { scale: 0 } : { scale: 1 }}
@@ -233,7 +236,7 @@ const ChatWindow = ({ isOpen, onClose, messages, currentMessageIndex }) => {
                 <div
                   className={`max-w-[75%] px-4 py-3 rounded-2xl ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-br from-blue-500 to-purple-600 text-white rounded-br-sm'
+                      ? 'bg-brand-500 text-white rounded-br-sm'
                       : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-bl-sm shadow-md'
                   }`}
                 >
@@ -370,7 +373,7 @@ const ChatAnimationDemo = () => {
         </div>
 
         {/* Browser Content */}
-        <div className="relative p-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-[500px]">
+        <div className="relative p-8 bg-base dark:bg-gray-900 min-h-[500px]">
           {/* Floating Chat Button */}
           <FloatingChatButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
 
@@ -387,6 +390,7 @@ const ChatAnimationDemo = () => {
 
           {/* Demo Content */}
           <div className="text-center py-12">
+            <img src={chatbot} alt="chatbot" />
             <FiMessageSquare className="w-20 h-20 mx-auto text-blue-500 mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-2">
               Interactive Chat Demo
@@ -443,10 +447,10 @@ const Hero = () => {
           </motion.div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-            Break Language Barriers
+            Build Language Agnostic
             <br />
             <span className="bg-gradient-to-r from-brand-500 to-brand-600 bg-clip-text text-transparent">
-              Answer Every Query
+              Chatbots In Minutes <span className='text-gray-50'>⏰</span>
             </span>
           </h1>
 
@@ -480,31 +484,8 @@ const Hero = () => {
             </div>
           </div>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-16 relative"
-        >
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-[400px] flex items-center justify-center">
-              <div className="text-center">
-                <FiMessageSquare className="w-20 h-20 mx-auto text-brand-500 mb-4" />
-                <p className="text-gray-600 dark:text-gray-400">Interactive chat demo preview</p>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute -top-6 -left-6 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"></div>
-        </motion.div>
         <div className="relative">
-          {/* <ChatAnimationDemo/> */}
+          <ChatAnimationDemo/>
         </div>
       </div>
     </section>
@@ -731,7 +712,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="flex items-center gap-2">
-              <Logo variant="icon" size="md" useImage={true} />
+              <Logo variant="icon" size="md" theme='dark' useImage={true} />
           </div>
 
             </div>

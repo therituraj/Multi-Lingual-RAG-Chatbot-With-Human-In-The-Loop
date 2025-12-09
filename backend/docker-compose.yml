@@ -1,32 +1,31 @@
-# Use postgres/example user/password credentials
+version: "3.9"
 
 services:
-
+  # -------------------- DATABASE --------------------
   db:
-    image: postgres
+    image: ankane/pgvector
     restart: always
-    # set shared memory limit when using docker compose
     shm_size: 128mb
     ports:
       - "5432:5432"
-    # or set shared memory limit when deploy via swarm stack
-    #volumes:
-    #  - type: tmpfs
-    #    target: /dev/shm
-    #    tmpfs:
-    #      size: 134217728 # 128*2^20 bytes = 128Mb
     environment:
       POSTGRES_PASSWORD: example
+      POSTGRES_DB: mydb
+      POSTGRES_USER: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
+  # -------------------- ADMINER --------------------
   adminer:
     image: adminer
     restart: always
     ports:
-      - 8080:8080
-      
+      - "8080:8080"
+
+  # -------------------- RABBITMQ --------------------
   rabbitmq:
     image: rabbitmq:3-management
-    container_name: rabbitmq
+    restart: always
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -36,5 +35,35 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
+  # -------------------- FASTAPI BACKEND --------------------
+  backend:
+    build:
+      context: ./backend  # your backend folder
+      dockerfile: Dockerfile
+    container_name: fastapi_app
+    restart: always
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - db
+      - rabbitmq
+
+  # -------------------- REACT + VITE FRONTEND --------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend_app
+    restart: always
+    ports:
+      - "3000:80"      # NGINX serves on port 80 → exposed as 3000
+    env_file:
+      - ./frontend/.env
+    depends_on:
+      - backend
+
 volumes:
+  pgdata:
   rabbitmq_data:

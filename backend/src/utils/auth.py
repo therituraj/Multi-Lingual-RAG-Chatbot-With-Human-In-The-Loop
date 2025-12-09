@@ -87,3 +87,29 @@ def get_current_user(
         )
 
     return user
+
+oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/auth/signin", auto_error=False)
+
+def get_optional_current_user(
+    token: Optional[str] = Depends(oauth2_scheme_optional),
+    db: Session = Depends(get_db)
+):
+    """
+    Extracts the JWT token if present, returns the user or None.
+    Does not raise 401 if token is missing (but returns None).
+    """
+    if not token:
+        return None
+
+    # Decode JWT token
+    payload = decode_token(token)
+    if payload is None:
+        return None
+
+    user_id: str = payload.get("user_id")
+    if not user_id:
+        return None
+
+    # Fetch user from DB
+    user = db.query(UserDB).filter(UserDB.id == user_id).first()
+    return user
