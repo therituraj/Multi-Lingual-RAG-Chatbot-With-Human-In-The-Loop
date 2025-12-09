@@ -5,6 +5,10 @@ from routes.auth import router as auth_router
 from routes.workspaces import router as workspaces_router
 from routes.chatbot import router as chatbot_router
 from routes.faqs import router as faqs_router
+from models.knowledge_base import router as knowledge_base
+from routes.widgets import router as widgets_router
+from pathlib import Path
+from dotenv import load_dotenv
 
 app = FastAPI()
 
@@ -35,6 +39,9 @@ app.include_router(auth_router, prefix="/auth", tags=["Auth"])
 app.include_router(workspaces_router, prefix="/workspaces", tags=["Workspaces"])
 app.include_router(chatbot_router, prefix="/chatbot", tags=["chatbot"])
 app.include_router(faqs_router, tags=["Faqs"])
+app.include_router(knowledge_base,tags=['knowledge_base'])
+app.include_router(widgets_router, prefix="/api", tags=["Widgets"])
+
 
 @app.get("/",tags=["Health Check"])
 def health():

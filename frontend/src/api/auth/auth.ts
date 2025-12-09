@@ -1,8 +1,9 @@
 import api from "./../axios";
 
 interface Credential {
-    email: string;
-    password: string;
+  email: string;
+  password: string;
+  remember_me?: boolean;
 }
 
 interface User extends Credential{
@@ -22,9 +23,10 @@ export const signUp = async (user:User) => {
 
 export const signin = async (credential:Credential) => {
   console.log("API signin called with:", credential);
-    const res = await api.post("/auth/signin", credential);
-    console.log("API signin response:", res.data);
-    return res.data;
+  // send remember_me along with credentials so backend can set a longer cookie
+  const res = await api.post("/auth/signin", credential);
+  console.log("API signin response:", res.data);
+  return res.data;
 }
 
 export const logout = async () => {
