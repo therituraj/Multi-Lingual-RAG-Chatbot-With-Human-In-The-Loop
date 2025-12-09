@@ -14,9 +14,9 @@ class RAGService:
     
     # Configuration
     SIMILARITY_THRESHOLD = 0.5  # Lowered from 0.7 for better recall
-    TOP_K = 5  # Increased from 3
-    CONFIDENCE_THRESHOLD = 0.65  # Threshold for auto-response vs human escalation
-    
+    TOP_K = 3
+    CONFIDENCE_THRESHOLD = 0.50 
+
     def __init__(self, hf_api_key: str):
         self.client = InferenceClient(api_key=hf_api_key)
         self.embedding_model = "BAAI/bge-base-en-v1.5"
@@ -143,7 +143,7 @@ class RAGService:
 Answer the user's question based on the provided context. 
 Be concise, friendly, and accurate. 
 If the context doesn't fully answer the question, say so politely.
-Do not make up information not present in the context."""
+Do not make up information not present in the context.make sure to answer the questions in their preferred languages your work is to behave like a multilingual chatbot."""
         
         messages = [
             {"role": "system", "content": system_prompt},

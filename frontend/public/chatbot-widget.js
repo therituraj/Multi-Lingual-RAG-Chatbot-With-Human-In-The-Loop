@@ -75,14 +75,15 @@
     // Fetch UI configuration from API
     async fetchConfig() {
       try {
-        // Fixed URL: /api/widget/config/{apiKey}
-        const response = await fetch(`${this.baseUrl}/api/widget/config/${this.apiKey}`);
-
+        // Fixed URL: /widget/config/{apiKey}
+        const response = await fetch(`${this.baseUrl}/widget/config/${this.apiKey}`);
+        console.log(response);
         if (!response.ok) {
           throw new Error('Failed to fetch chatbot configuration');
         }
 
         const data = await response.json();
+        console.log(data)
         this.uiConfig = data.ui_config || this.getDefaultConfig();
         this.workspaceId = data.workspace_id;
 
@@ -575,7 +576,7 @@
         }
 
         const data = await response.json();
-
+        console.log(data)
         typingIndicator.remove();
         this.addMessage(data.response, 'assistant');
 

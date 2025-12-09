@@ -1,37 +1,27 @@
-# --- Build Stage ---
-FROM node:18-alpine AS build
+# ----------- Stage 1: Build React-Vite App -------------
+FROM node:18-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files first (better caching)
-COPY package*.json ./
-
-# Install dependencies
+# Copy package files first for dependency caching
+COPY package.json package-lock.json ./
 RUN npm install
 
-# Copy the rest of the project
+# Copy project files
 COPY . .
 
-# Build the production bundle
+# Build the production app
 RUN npm run build
 
-
-# --- Production Stage ---
+# ----------- Stage 2: Serve with NGINX ------------------
 FROM nginx:alpine
 
-# Remove default nginx static assets
-RUN rm -rf /usr/share/nginx/html/*
+# Copy built assets from builder stage
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Copy the built frontend files to Nginx
-COPY --from=build /app/dist /usr/share/nginx/html
-# (If React, use /app/build instead of /app/dist)
+# Custom nginx config (optional)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy a custom nginx config (optional)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose port
 EXPOSE 80
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

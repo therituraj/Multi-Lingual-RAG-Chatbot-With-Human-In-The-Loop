@@ -123,7 +123,7 @@ async def chat_with_bot(
             query_embedding=query_embedding,
             workspace_id=request.workspace_id
         )
-        
+        print(matches,query_embedding)
         # Prepare FAQ matches for response
         matched_faqs = [
             FaqMatch(
@@ -135,12 +135,14 @@ async def chat_with_bot(
             )
             for faq, score in matches
         ]
+        print(matched_faqs)
         
         # Step 4: Determine if escalation needed
         should_escalate, escalation_reason = rag_service.should_escalate(
             matches=matches,
             query=request.message
-        )
+        )   
+        print(should_escalate, escalation_reason)
         
         best_score = matches[0][1] if matches else 0.0
         

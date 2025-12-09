@@ -24,6 +24,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useTheme } from "./context/ThemeContext"
 import FlowBuilder from "./pages/Workspaces/FlowBuilder"
 import FAQS from "./pages/Knowledge-Base/Faqs"
+import WebsiteScraper from "./pages/Knowledge-Base/Website"
 
 function App() {
     const { theme } = useTheme();
@@ -51,6 +52,7 @@ function App() {
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
             <Route path="/documents" element={<Documents />} />
             <Route path="/faqs" element={<FAQS />} />
+            <Route path="/website" element={<WebsiteScraper />} />
 
             <Route path="/profile" element={<Profile />} />
             <Route path="/login-activity" element={<LoginActivity />} />

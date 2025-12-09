@@ -8,7 +8,7 @@ class GuardrailsService:
     """
     
     # Configurable thresholds
-    MAX_MESSAGE_LENGTH = 2000
+    MAX_MESSAGE_LENGTH = 200
     MIN_MESSAGE_LENGTH = 1
     
     # Patterns for basic content filtering

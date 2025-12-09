@@ -118,7 +118,7 @@ export const ConsoleLogs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 dark:bg-[#0a0a0a] pb-8">
+    <div className="min-h-screen pb-8">
       <Breadcrumb pageTitle="Console Logs" pageDesc="Monitor real-time chatbot interactions and performance" />
 
       <div className="mt-6 flex flex-col gap-6 lg:flex-row">
@@ -323,6 +323,13 @@ export const ConsoleLogs = () => {
                   <span className="text-sm text-gray-600 dark:text-gray-400">Escalated</span>
                 </div>
                 <span className="font-semibold text-gray-900 dark:text-white">{stats.escalated}</span>
+              </div>
+              <div className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-green-400"></span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">Success</span>
+                </div>
+                <span className="font-semibold text-gray-900 dark:text-white">{stats.success}</span>
               </div>
               <div className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-gray-800">
                 <div className="flex items-center gap-2">

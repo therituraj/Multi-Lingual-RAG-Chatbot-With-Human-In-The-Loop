@@ -7,7 +7,7 @@ interface LogoProps {
   lightImageSrc?: string;
   darkImageSrc?: string;
   useImage?: boolean;
-  theme?: "light" | "dark"; // 👈 NEW: force specific theme
+  theme?: "light" | "dark";
 }
 
 const Logo: FC<LogoProps> = ({
@@ -17,7 +17,7 @@ const Logo: FC<LogoProps> = ({
   lightImageSrc = "/images/Logo_Dark.png",
   darkImageSrc = "/images/Logo_Light.png",
   useImage = false,
-  theme = "light" // 👈 default is light
+  theme = "light"
 }) => {
   const sizes = {
     sm: {
