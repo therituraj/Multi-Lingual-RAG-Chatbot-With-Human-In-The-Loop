@@ -206,7 +206,7 @@ function Signin() {
 
                             <div className="flex max-w-xs flex-col items-center">
                                 <a href="/" className="mb-4 block">
-                                <Logo useImage={true} size="lg"/>
+                                <Logo useImage theme="dark" size="lg"/>
                                 </a>
                                 <p className="text-center text-gray-400 dark:text-white/60">
                                     chatbot as a service

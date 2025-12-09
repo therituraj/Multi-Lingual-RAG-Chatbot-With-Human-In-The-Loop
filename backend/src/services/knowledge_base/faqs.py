@@ -17,7 +17,7 @@ def embed_text(text: str) -> List[float]:
     try:
         response = client.feature_extraction(
             model="BAAI/bge-base-en-v1.5",
-            inputs=text
+            text=text
         )
         # Handle different response formats
         if isinstance(response, list):

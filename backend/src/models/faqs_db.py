@@ -17,7 +17,7 @@ class FaqDB(Base):
     views = Column(Integer, default=0)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    embedding = Column(Vector(dim=1536), nullable=False)
+    embedding = Column(Vector(dim=768), nullable=False)
     workspace_id = Column(String, ForeignKey("workspaces.id"), nullable=False)
 
     workspace = relationship("WorkspaceDB", back_populates="faqs")

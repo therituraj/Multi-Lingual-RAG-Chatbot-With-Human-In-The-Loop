@@ -65,7 +65,7 @@ export const Integration = () => {
     queryFn: async () => {
       const token = localStorage.getItem('accessToken');
       const response = await axios.get(
-        `${API_BASE_URL}/api/widgets?workspace_id=${currentWorkspaceId}`,
+        `${API_BASE_URL}/widgets?workspace_id=${currentWorkspaceId}`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -80,7 +80,7 @@ export const Integration = () => {
     mutationFn: async (data: WidgetCreate) => {
       const token = localStorage.getItem('accessToken');
       const response = await axios.post(
-        `${API_BASE_URL}/api/widgets?workspace_id=${currentWorkspaceId}`,
+        `${API_BASE_URL}/widgets?workspace_id=${currentWorkspaceId}`,
         data,
         {
           headers: { Authorization: `Bearer ${token}` }
@@ -100,7 +100,7 @@ export const Integration = () => {
     mutationFn: async (widgetId: string) => {
       const token = localStorage.getItem('accessToken');
       await axios.delete(
-        `${API_BASE_URL}/api/widgets/${widgetId}`,
+        `${API_BASE_URL}/widgets/${widgetId}`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -118,7 +118,7 @@ export const Integration = () => {
     mutationFn: async ({ widgetId, isActive }: { widgetId: string; isActive: boolean }) => {
       const token = localStorage.getItem('accessToken');
       const response = await axios.put(
-        `${API_BASE_URL}/api/widgets/${widgetId}`,
+        `${API_BASE_URL}/widgets/${widgetId}`,
         { is_active: !isActive },
         {
           headers: { Authorization: `Bearer ${token}` }
@@ -198,24 +198,16 @@ export const Integration = () => {
   return (
     <>
       <Breadcrumb pageTitle='Integration' pageDesc='Integrate chatbot into your website' />
-      
+
       <div className="space-y-6">
         {/* Header with Create Button */}
         <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold text-gray-800 dark:text-white/90">
-              Chatbot Widgets
-            </h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Create and manage chatbot widgets for your websites
-            </p>
-          </div>
           <button
             onClick={() => setShowCreateModal(true)}
             className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
           >
             <svg className="fill-current" width="18" height="18" viewBox="0 0 24 24">
-              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
             </svg>
             Create Widget
           </button>
@@ -235,7 +227,7 @@ export const Integration = () => {
         ) : !widgets || widgets.length === 0 ? (
           <div className="rounded-2xl border border-gray-200 bg-white p-12 text-center dark:border-gray-800 dark:bg-white/[0.03]">
             <svg className="mx-auto mb-4 fill-current text-gray-400" width="48" height="48" viewBox="0 0 24 24">
-              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
             </svg>
             <h3 className="mb-2 text-lg font-semibold text-gray-800 dark:text-white/90">
               No widgets yet
@@ -248,7 +240,7 @@ export const Integration = () => {
               className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
             >
               <svg className="fill-current" width="18" height="18" viewBox="0 0 24 24">
-                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
               </svg>
               Create First Widget
             </button>
@@ -266,11 +258,10 @@ export const Integration = () => {
                       <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
                         {widget.widget_name}
                       </h3>
-                      <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
-                        widget.is_active
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400'
-                      }`}>
+                      <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${widget.is_active
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                        : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400'
+                        }`}>
                         {widget.is_active ? 'Active' : 'Inactive'}
                       </span>
                     </div>
@@ -278,20 +269,18 @@ export const Integration = () => {
                       Bot: {widget.ui_config.botName}
                     </p>
                   </div>
-                  
+
                   {/* Toggle Active */}
                   <button
                     onClick={() => toggleActiveMutation.mutate({
                       widgetId: widget.id,
                       isActive: widget.is_active
                     })}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                      widget.is_active ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'
-                    }`}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${widget.is_active ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'
+                      }`}
                   >
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      widget.is_active ? 'translate-x-6' : 'translate-x-1'
-                    }`} />
+                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${widget.is_active ? 'translate-x-6' : 'translate-x-1'
+                      }`} />
                   </button>
                 </div>
 
@@ -383,7 +372,7 @@ export const Integration = () => {
                   className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   <svg className="fill-current" width="20" height="20" viewBox="0 0 24 24">
-                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
                   </svg>
                 </button>
               </div>
@@ -480,21 +469,19 @@ export const Integration = () => {
                   <div className="grid grid-cols-2 gap-3">
                     <button
                       onClick={() => setPosition('bottom-right')}
-                      className={`rounded-lg border p-3 text-sm font-medium transition-all ${
-                        position === 'bottom-right'
-                          ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400'
-                          : 'border-gray-300 text-gray-700 hover:border-gray-400 dark:border-gray-700 dark:text-gray-300'
-                      }`}
+                      className={`rounded-lg border p-3 text-sm font-medium transition-all ${position === 'bottom-right'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400'
+                        : 'border-gray-300 text-gray-700 hover:border-gray-400 dark:border-gray-700 dark:text-gray-300'
+                        }`}
                     >
                       Bottom Right
                     </button>
                     <button
                       onClick={() => setPosition('bottom-left')}
-                      className={`rounded-lg border p-3 text-sm font-medium transition-all ${
-                        position === 'bottom-left'
-                          ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400'
-                          : 'border-gray-300 text-gray-700 hover:border-gray-400 dark:border-gray-700 dark:text-gray-300'
-                      }`}
+                      className={`rounded-lg border p-3 text-sm font-medium transition-all ${position === 'bottom-left'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400'
+                        : 'border-gray-300 text-gray-700 hover:border-gray-400 dark:border-gray-700 dark:text-gray-300'
+                        }`}
                     >
                       Bottom Left
                     </button>
@@ -558,7 +545,7 @@ export const Integration = () => {
                   className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   <svg className="fill-current" width="20" height="20" viewBox="0 0 24 24">
-                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
                   </svg>
                 </button>
               </div>
@@ -589,26 +576,26 @@ export const Integration = () => {
                       {copied ? (
                         <>
                           <svg className="fill-current text-green-600" width="14" height="14" viewBox="0 0 24 24">
-                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
                           </svg>
                           Copied!
                         </>
                       ) : (
                         <>
                           <svg className="fill-current" width="14" height="14" viewBox="0 0 24 24">
-                            <path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z"/>
+                            <path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" />
                           </svg>
                           Copy Code
                         </>
                       )}
                     </button>
-                  
 
-                                    </div>
+
+                  </div>
 
                   {/* Code Box */}
                   <pre className="text-xs text-gray-800 dark:text-gray-300 overflow-x-auto whitespace-pre-wrap">
-<code>{getEmbedCode(selectedWidget)}</code>
+                    <code>{getEmbedCode(selectedWidget)}</code>
                   </pre>
                 </div>
 
@@ -663,7 +650,7 @@ export const Integration = () => {
                     className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
                   >
                     <svg className="fill-current" width="16" height="16" viewBox="0 0 24 24">
-                      <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                      <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
                     </svg>
                     Open Test Page
                   </a>

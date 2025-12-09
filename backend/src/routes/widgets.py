@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from utils.get_db import get_db
 from utils.auth import get_current_user
-from models.chatbot_schemas import WidgetCreate, WidgetUpdate, WidgetResponse
+from models.widget_schemas import WidgetCreate, WidgetUpdate, WidgetResponse
 from services.chatbot.widget_service import WidgetService
 from typing import List, Optional
 import logging
@@ -56,7 +56,7 @@ async def get_widgets(
     try:
         logger.info(f"Fetching widgets for workspace {workspace_id}")
         
-        widgets = WidgetService.get_widgets_by_workspace(
+        widgets = WidgetService.get_widgets(
             db=db,
             workspace_id=workspace_id
         )
@@ -81,7 +81,7 @@ async def get_widget(
     Get a specific widget by ID.
     """
     try:
-        widget = WidgetService.get_widget_by_id(db=db, widget_id=widget_id)
+        widget = WidgetService.get_widget(db=db, widget_id=widget_id)
         
         if not widget:
             raise HTTPException(
@@ -219,7 +219,7 @@ async def get_widget_analytics(
     Get analytics for a specific widget.
     """
     try:
-        widget = WidgetService.get_widget_by_id(db=db, widget_id=widget_id)
+        widget = WidgetService.get_widget(db=db, widget_id=widget_id)
         
         if not widget:
             raise HTTPException(

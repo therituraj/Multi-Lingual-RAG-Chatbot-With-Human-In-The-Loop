@@ -112,6 +112,18 @@ class ChatLoggingService:
         return db.query(ChatLogDB).filter(
             ChatLogDB.session_id == session_id
         ).order_by(ChatLogDB.created_at.desc()).limit(limit).all()
+
+    @staticmethod
+    def get_all_logs(
+        db: Session,
+        workspace_id: str,
+        limit: int = 50,
+        skip: int = 0
+    ) -> List[ChatLogDB]:
+        """Get all chat logs for a workspace with pagination."""
+        return db.query(ChatLogDB).filter(
+            ChatLogDB.workspace_id == workspace_id
+        ).order_by(ChatLogDB.created_at.desc()).offset(skip).limit(limit).all()
     
     @staticmethod
     def get_analytics(

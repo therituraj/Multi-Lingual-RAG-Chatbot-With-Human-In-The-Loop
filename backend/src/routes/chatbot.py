@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Header
 from sqlalchemy.orm import Session
 from utils.get_db import get_db
-from utils.auth import get_current_user
+from utils.auth import get_current_user, get_optional_current_user
 from models.chatbot_schemas import (
     ChatRequest, 
     ChatResponse, 
@@ -36,7 +36,7 @@ logging_service = ChatLoggingService()
 async def chat_with_bot(
     request: ChatRequest,
     db: Session = Depends(get_db),
-    current_user = Depends(get_current_user),
+    current_user = Depends(get_optional_current_user),
     api_key: Optional[str] = Header(None, alias="X-API-Key")
 ):
     """
@@ -297,6 +297,52 @@ async def handle_human_fallback(
         raise
     except Exception as e:
         logger.error(f"Error handling human fallback: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
+
+
+@router.get("/logs")
+async def get_chat_logs(
+    workspace_id: str,
+    skip: int = 0,
+    limit: int = 50,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    """Get all chat logs for a workspace."""
+    logger.info(f"Fetching chat logs for workspace {workspace_id}")
+    
+    try:
+        logs = logging_service.get_all_logs(
+            db=db,
+            workspace_id=workspace_id,
+            limit=limit,
+            skip=skip
+        )
+        
+        return {
+            "workspace_id": workspace_id,
+            "count": len(logs),
+            "logs": [
+                {
+                    "log_id": log.id,
+                    "session_id": log.session_id,
+                    "user_message": log.user_message,
+                    "bot_response": log.bot_response,
+                    "similarity_score": log.similarity_score,
+                    "passed_guardrails": log.passed_guardrails,
+                    "escalated_to_human": log.escalated_to_human,
+                    "created_at": log.created_at.isoformat(),
+                    "response_time_ms": log.response_time_ms
+                }
+                for log in logs
+            ]
+        }
+        
+    except Exception as e:
+        logger.error(f"Error fetching chat logs: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e)

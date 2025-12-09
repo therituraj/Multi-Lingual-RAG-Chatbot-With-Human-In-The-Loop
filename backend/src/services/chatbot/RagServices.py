@@ -13,9 +13,9 @@ class RAGService:
     """
     
     # Configuration
-    SIMILARITY_THRESHOLD = 0.7  # Minimum cosine similarity to consider a match
-    TOP_K = 3  # Number of top matches to retrieve
-    CONFIDENCE_THRESHOLD = 0.75  # Threshold for auto-response vs human escalation
+    SIMILARITY_THRESHOLD = 0.5  # Lowered from 0.7 for better recall
+    TOP_K = 5  # Increased from 3
+    CONFIDENCE_THRESHOLD = 0.65  # Threshold for auto-response vs human escalation
     
     def __init__(self, hf_api_key: str):
         self.client = InferenceClient(api_key=hf_api_key)
@@ -26,7 +26,7 @@ class RAGService:
         try:
             response = self.client.feature_extraction(
                 model=self.embedding_model,
-                inputs=query
+                text=query
             )
             # Handle different response formats
             if isinstance(response, list):
@@ -59,11 +59,11 @@ class RAGService:
             query = text("""
                 SELECT 
                     id, question, answer, category, is_published,
-                    1 - (embedding <=> :query_embedding::vector) as similarity
+                    1 - (embedding <=> CAST(:query_embedding AS vector)) as similarity
                 FROM faqs
                 WHERE workspace_id = :workspace_id
                     AND is_published = true
-                ORDER BY embedding <=> :query_embedding::vector
+                ORDER BY embedding <=> CAST(:query_embedding AS vector)
                 LIMIT :top_k
             """)
             
@@ -77,18 +77,23 @@ class RAGService:
             )
             
             matches = []
-            for row in result:
+            rows = list(result)
+            logger.info(f"Raw vector search found {len(rows)} potential matches (before threshold)")
+            
+            for row in rows:
+                logger.info(f"Match: {row.question[:30]}... Similarity: {row.similarity}")
                 # Only include if above similarity threshold
                 if row.similarity >= self.SIMILARITY_THRESHOLD:
                     faq = db.query(FaqDB).filter(FaqDB.id == row.id).first()
                     if faq:
                         matches.append((faq, row.similarity))
             
-            logger.info(f"Retrieved {len(matches)} FAQs above threshold for workspace {workspace_id}")
+            logger.info(f"Retrieved {len(matches)} FAQs above threshold {self.SIMILARITY_THRESHOLD} for workspace {workspace_id}")
             return matches
             
         except Exception as e:
             logger.error(f"Error retrieving similar FAQs: {str(e)}")
+            db.rollback()  # Rollback failed transaction
             return []
     
     def should_escalate(

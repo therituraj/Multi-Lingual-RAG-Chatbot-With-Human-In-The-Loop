@@ -91,12 +91,6 @@ class WidgetService:
         return widget
     
     @staticmethod
-    async def get_widgets_by_workspace(workspace_id: str):
-        from models.widget_schemas import WidgetResponse  # adjust import if needed
-
-        return await WidgetResponse.filter(workspace_id=workspace_id).all()
-    
-    @staticmethod
     def update_widget(
         db: Session,
         widget_id: str,
@@ -195,6 +189,13 @@ class WidgetService:
 </script>'''
         
         return embed_code
+
+    @staticmethod
+    def get_widget_analytics(db: Session, widget_id: str) -> dict:
+        """Get analytics for a widget."""
+        # For now return empty dict as basic stats are on the widget model
+        # Expand this method when more granular analytics are added
+        return {}
     
     @staticmethod
     def increment_message_count(db: Session, widget_id: str):

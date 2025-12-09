@@ -370,7 +370,7 @@ const ChatAnimationDemo = () => {
         </div>
 
         {/* Browser Content */}
-        <div className="relative p-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-[500px]">
+        <div className="relative p-8 bg-base dark:bg-gray-900 min-h-[500px]">
           {/* Floating Chat Button */}
           <FloatingChatButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
 
@@ -443,10 +443,10 @@ const Hero = () => {
           </motion.div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
-            Break Language Barriers
+            Build Language Agnostic
             <br />
             <span className="bg-gradient-to-r from-brand-500 to-brand-600 bg-clip-text text-transparent">
-              Answer Every Query
+              Chatbots In Minutes <span className='text-gray-50'>⏰</span>
             </span>
           </h1>
 
@@ -480,31 +480,8 @@ const Hero = () => {
             </div>
           </div>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-16 relative"
-        >
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-[400px] flex items-center justify-center">
-              <div className="text-center">
-                <FiMessageSquare className="w-20 h-20 mx-auto text-brand-500 mb-4" />
-                <p className="text-gray-600 dark:text-gray-400">Interactive chat demo preview</p>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -bottom-6 -right-6 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute -top-6 -left-6 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"></div>
-        </motion.div>
         <div className="relative">
-          {/* <ChatAnimationDemo/> */}
+          <ChatAnimationDemo/>
         </div>
       </div>
     </section>
