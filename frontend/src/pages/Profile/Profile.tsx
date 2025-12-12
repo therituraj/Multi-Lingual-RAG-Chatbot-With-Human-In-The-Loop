@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Breadcrumb from '../../Components/common/BreadCrumb';
+import { useAuthStore } from "./../../store/authStore";
 
 export const Profile = () => {
+
+  const user = useAuthStore((state) => state.user);
+  useEffect(()=>{
+    console.log(user)
+  },[])
+
   return (
     <>
     
@@ -21,15 +28,15 @@ export const Profile = () => {
             </div>
             <div className="order-3 xl:order-2">
               <h4 className="mb-2 text-center text-lg font-semibold text-gray-800 xl:text-left dark:text-white/90">
-                Musharof Chowdhury
+                {user?.full_name}
               </h4>
               <div className="flex flex-col items-center gap-1 text-center xl:flex-row xl:gap-3 xl:text-left">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Team Manager
-                </p>
+                {/* <p className="text-sm text-gray-500 dark:text-gray-400">
+                  {user?.role}
+                </p> */}
                 <div className="hidden h-3.5 w-px bg-gray-300 xl:block dark:bg-gray-700"></div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Arizona, United States
+                  india
                 </p>
               </div>
             </div>
@@ -57,16 +64,7 @@ export const Profile = () => {
                   First Name
                 </p>
                 <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                  Musharof
-                </p>
-              </div>
-
-              <div>
-                <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
-                  Last Name
-                </p>
-                <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                  Chowdhury
+                  {user?.full_name} kumar
                 </p>
               </div>
 
@@ -75,7 +73,7 @@ export const Profile = () => {
                   Email Address
                 </p>
                 <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                  musharof@example.com
+                  {user?.email}
                 </p>
               </div>
 
@@ -84,7 +82,7 @@ export const Profile = () => {
                   Phone Number
                 </p>
                 <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                  +1 (480) 555-0123
+                  +91 9876543210
                 </p>
               </div>
             </div>

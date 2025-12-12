@@ -66,7 +66,8 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
     if not db_user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password"
+            detail="Invalid email or password",
+            headers={}
         )
     
     if UserCRUD.is_account_locked(db_user):
@@ -102,12 +103,20 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
     access_token = create_access_token(
         data={"sub": db_user.email, "user_id": db_user.id}
     )
-    
+
+    # if user requested to be remembered, set a long-lived cookie (30 days)
+    cookie_max_age = 3600 * 24  # default 1 day
+    try:
+        if getattr(user, "remember_me", False):
+            cookie_max_age = 30 * 24 * 60 * 60  # 30 days
+    except Exception:
+        cookie_max_age = 3600
+
     response.set_cookie(
         key="access_token",
         value=f"Bearer {access_token}",
         httponly=True,
-        max_age=3600,  # 1 hour
+        max_age=cookie_max_age,
         samesite="lax",
         secure=False  # Set to True in production with HTTPS
     )
@@ -121,7 +130,7 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
             "email": db_user.email,
             "full_name": db_user.full_name,
             "is_active": db_user.is_active,
-            "is_superuser": db_user.is_superuser
+            "have_workspace": db_user.have_workspaces
         }
     }
 

@@ -444,35 +444,6 @@ export default function ChatbotSettings() {
                 </h2>
               </div>
               <ChatPreview config={config} />
-
-              {/* Export Config */}
-              <div className="mt-6 space-y-3">
-                <button
-                  onClick={copyConfig}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
-                >
-                  {copied ? (
-                    <>
-                      <PiCheckBold /> Configuration Copied!
-                    </>
-                  ) : (
-                    <>
-                      <PiCodeBold /> Copy JSON Configuration
-                    </>
-                  )}
-                </button>
-
-                <details className="rounded-lg border border-gray-200 dark:border-gray-800" open>
-                  <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-                    View JSON Configuration
-                  </summary>
-                  <div className="border-t border-gray-200 p-4 dark:border-gray-800">
-                    <pre className="overflow-auto rounded bg-gray-100 p-3 text-xs dark:bg-gray-950 dark:text-gray-300">
-                      {JSON.stringify(config, null, 2)}
-                    </pre>
-                  </div>
-                </details>
-              </div>
             </div>
           </div>
         </div>

@@ -22,6 +22,9 @@ import { ConsoleLogs } from "./pages/ConsoleLogs/ConsoleLogs"
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useTheme } from "./context/ThemeContext"
+import FlowBuilder from "./pages/Workspaces/FlowBuilder"
+import FAQS from "./pages/Knowledge-Base/Faqs"
+import WebsiteScraper from "./pages/Knowledge-Base/Website"
 
 function App() {
     const { theme } = useTheme();
@@ -41,11 +44,15 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
 
             <Route path="/workspaces" element={<WorkspaceSettings />} />
+            <Route path="/flows" element={<FlowBuilder />} />
             <Route path="/roles" element={<MembersAndRoles />} />
+
             <Route path="/ui" element={<ChatbotSettings />} />
 
             <Route path="/knowledge-base" element={<KnowledgeBase />} />
             <Route path="/documents" element={<Documents />} />
+            <Route path="/faqs" element={<FAQS />} />
+            <Route path="/website" element={<WebsiteScraper />} />
 
             <Route path="/profile" element={<Profile />} />
             <Route path="/login-activity" element={<LoginActivity />} />
