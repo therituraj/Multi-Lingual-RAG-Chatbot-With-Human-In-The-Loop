@@ -36,7 +36,7 @@ interface WidgetCreate {
 }
 
 // API Base URL
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
 
 export const Integration = () => {
   const { currentWorkspace } = useAuthStore();
@@ -171,7 +171,7 @@ export const Integration = () => {
 
   // Generate embed code
   const getEmbedCode = (widget: Widget) => {
-    const baseUrl = window.location.origin.replace(':5173', ':8000');
+    const baseUrl = import.meta.env.VITE_BACKEND_URL || window.location.origin.replace(':5173', ':8000');
     return `<!-- Chatbot Widget - ${widget.widget_name} -->
 <script>
   (function() {
@@ -181,7 +181,7 @@ export const Integration = () => {
       baseUrl: "${baseUrl}"
     };
     var script = document.createElement('script');
-    script.src = "${baseUrl}/chatbot-widget.js";
+    script.src = "${window.location.origin}/chatbot-widget.js";
     script.async = true;
     document.head.appendChild(script);
   })();

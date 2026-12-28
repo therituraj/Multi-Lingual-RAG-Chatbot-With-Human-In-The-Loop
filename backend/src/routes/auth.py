@@ -32,7 +32,6 @@ async def signup(user: UserCreate, db: Session = Depends(get_db)):
         )
     
     try:
-        print(user)
         db_user = UserCRUD.create_user(db, user)
         return {
             "message": "User created successfully",
@@ -43,7 +42,6 @@ async def signup(user: UserCreate, db: Session = Depends(get_db)):
             }
         }
     except Exception as e:
-        print(user)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error creating user: {str(e)}"
@@ -61,7 +59,6 @@ async def signin(user: UserLogin, response: Response, db: Session = Depends(get_
     6. Store JWT token in httponly cookie
     7. Return Success Response with User Details and Token
     """
-    print(user)
     db_user = UserCRUD.get_user_by_email(db, user.email)
     if not db_user:
         raise HTTPException(

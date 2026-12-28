@@ -1,35 +1,26 @@
-version: "3.9"
-
 services:
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
-
-  # -------------------- DATABASE --------------------
   db:
     image: ankane/pgvector
     restart: always
-    shm_size: 128mb
     ports:
       - "5432:5432"
     environment:
       POSTGRES_PASSWORD: example
-      POSTGRES_DB: mydb
+      POSTGRES_DB: authdb
       POSTGRES_USER: postgres
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d authdb"]
+      interval: 5s
+      retries: 10
 
-  # -------------------- ADMINER --------------------
   adminer:
     image: adminer
     restart: always
     ports:
-      - "8080:8080"
+      - "8081:8080"
 
-  # -------------------- RABBITMQ --------------------
   rabbitmq:
     image: rabbitmq:3-management
     restart: always
@@ -41,35 +32,83 @@ services:
       RABBITMQ_DEFAULT_PASS: admin
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
 
-  # -------------------- FASTAPI BACKEND --------------------
-  backend:
-    build:
-      context: ./backend  # your backend folder
-      dockerfile: Dockerfile
-    container_name: fastapi_app
+  # Holds cached answers only, so it can be wiped at any time.
+  redis:
+    image: redis:7.4.7-alpine
     restart: always
+    command: redis-server --save "" --maxmemory 128mb --maxmemory-policy allkeys-lru
     ports:
-      - "8000:8000"
+      - "6379:6379"
+
+  # Creates or updates the tables, then exits.
+  migrate:
+    build: ./backend
+    image: multilingual-backend-local
+    command: alembic upgrade head
+    environment: &backend-env
+      DATABASE_URL: postgresql://postgres:example@db:5432/authdb
+      CELERY_BROKER_URL: amqp://admin:admin@rabbitmq:5672//
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Reads PDFs, links and text, and generates embeddings.
+  worker:
+    build: ./backend
+    image: multilingual-backend-local
+    restart: always
+    working_dir: /app/src
+    command: celery -A worker worker --loglevel=info --concurrency=2
     env_file:
       - ./backend/.env
+    environment: *backend-env
+    volumes:
+      - ./backend/data:/app/data
     depends_on:
-      - db
-      - rabbitmq
+      migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
 
-  # -------------------- REACT + VITE FRONTEND --------------------
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: frontend_app
+  # Task monitor. It can cancel tasks, so it is only reachable from this machine.
+  flower:
+    build: ./backend
+    image: multilingual-backend-local
     restart: always
+    working_dir: /app/src
+    command: celery -A worker flower --port=5555 --basic-auth=admin:admin
+    environment: *backend-env
     ports:
-      - "3000:80"      # NGINX serves on port 80 → exposed as 3000
-    env_file:
-      - ./frontend/.env
+      - "127.0.0.1:5555:5555"
     depends_on:
-      - backend
+      rabbitmq:
+        condition: service_healthy
+
+  # backend:
+  #   image: enrituraj/multilingual-backend:latest
+  #   ports:
+  #     - "8001:8000"
+  #   env_file:
+  #     - ./backend/.env
+    # depends_on:
+    #   - db
+    #   - rabbitmq
+
+  # frontend:
+  #   image: enrituraj/multilingual-frontend:latest
+  #   ports:
+  #     - "80:80"
+  #   env_file:
+  #     - ./frontend/.env
+  #   depends_on:
+  #     - backend
 
 volumes:
   pgdata:

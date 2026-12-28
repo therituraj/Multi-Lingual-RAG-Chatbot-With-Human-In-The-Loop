@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
-import { PiBookLight,PiArrowSquareOutBold, PiGlobeLight, PiTerminalWindow, PiDotsThreeBold, PiMegaphoneLight, PiCaretDown, PiGridFour, PiUserCircleGear, PiCodeLight, PiDatabase } from "react-icons/pi";
+import { PiBookLight,PiArrowSquareOutBold, PiGlobeLight, PiTerminalWindow, PiDotsThreeBold, PiMegaphoneLight, PiCaretDown, PiGridFour, PiUserCircleGear, PiCodeLight, PiDatabase, PiHeadset, PiRepeat } from "react-icons/pi";
 import { useSidebar } from "./../../context/SidebarContext";
 import { TbMessageChatbot } from "react-icons/tb";
 type NavItem = {
@@ -17,6 +17,16 @@ const navItems: NavItem[] = [
     icon: <PiGridFour />,
     name: "Dashboard",
     path: '/dashboard'
+  },
+  {
+    icon: <PiHeadset />,
+    name: "Human Inbox",
+    path: "/admin/inbox",
+  },
+  {
+    icon: <PiRepeat />,
+    name: "Repeated Questions",
+    path: "/admin/questions",
   },
   {
     name: "My Workspaces",

@@ -23,7 +23,10 @@ class ChatLoggingService:
         escalation_reason: Optional[str] = None,
         response_time_ms: Optional[float] = None,
         model_used: Optional[str] = None,
-        error_message: Optional[str] = None
+        error_message: Optional[str] = None,
+        question_key: Optional[str] = None,
+        language: Optional[str] = None,
+        served_from_cache: bool = False
     ) -> ChatLogDB:
         """Create a new chat log entry."""
         try:
@@ -40,7 +43,10 @@ class ChatLoggingService:
                 escalation_reason=escalation_reason,
                 response_time_ms=response_time_ms,
                 model_used=model_used,
-                error_message=error_message
+                error_message=error_message,
+                question_key=question_key,
+                language=language,
+                served_from_cache=served_from_cache
             )
             
             db.add(log)

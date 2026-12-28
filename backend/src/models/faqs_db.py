@@ -3,7 +3,7 @@ from utils.get_db import Base
 from datetime import datetime
 import uuid
 from sqlalchemy.orm import relationship
-from pgvector.sqlalchemy import Vector
+from models.vector import EmbeddingVector
 
 
 class FaqDB(Base):
@@ -17,7 +17,8 @@ class FaqDB(Base):
     views = Column(Integer, default=0)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    embedding = Column(Vector(dim=768), nullable=False)
+    # Filled in by the worker; NULL means "not indexed yet".
+    embedding = Column(EmbeddingVector, nullable=True)
     workspace_id = Column(String, ForeignKey("workspaces.id"), nullable=False)
 
     workspace = relationship("WorkspaceDB", back_populates="faqs")
