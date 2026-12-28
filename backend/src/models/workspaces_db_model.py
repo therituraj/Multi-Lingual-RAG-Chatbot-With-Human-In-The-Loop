@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from utils.get_db import Base
 from datetime import datetime
@@ -10,6 +10,10 @@ class WorkspaceDB(Base):
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     name = Column(String, nullable=False)
     avatar = Column(String, nullable=True)
+
+    # Goes up whenever this workspace's knowledge changes. It is part of every
+    # cache key, so old cached answers stop being served immediately.
+    kb_version = Column(Integer, nullable=False, default=1, server_default="1")
 
     # Relationship user can have many workspaces
     user_id = Column(String, ForeignKey("users.id"), nullable=False)

@@ -55,7 +55,7 @@ export const ConsoleLogs = () => {
       if (!selectedWorkspace) return null;
       const token = localStorage.getItem('accessToken'); // Ensure correct token key
       // Fetch more logs to allow client-side filtering comfortably for now
-      const response = await axios.get<LogsResponse>(`http://localhost:8000/chatbot/logs?workspace_id=${selectedWorkspace}&limit=100`, {
+      const response = await axios.get<LogsResponse>(`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000'}/chatbot/logs?workspace_id=${selectedWorkspace}&limit=100`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       return response.data;

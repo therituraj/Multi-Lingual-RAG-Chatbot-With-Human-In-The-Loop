@@ -158,7 +158,7 @@ const WorkspaceSwitcher = () => {
               ))}
               
               <div className='bg-gray-50 p-4 text-center dark:bg-gray-800'>
-                <Link to="/create-workspace" className="px-2 block bg-brand-500 w-full py-3 rounded-xl text-md font-medium text-white">
+                <Link to="/workspaces" onClick={() => setIsOpen(false)} className="px-2 block bg-brand-500 w-full py-3 rounded-xl text-md font-medium text-white">
                   <div className='flex items-center gap-2 justify-center'>
                     <PiPlusBold className='text-white'/> Create Workspace
                   </div>

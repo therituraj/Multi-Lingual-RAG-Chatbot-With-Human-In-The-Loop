@@ -18,6 +18,8 @@ import { KnowledgeBase } from "./pages/Knowledge-Base/Knowledge-Base"
 import { Documents } from "./pages/Knowledge-Base/Documents"
 import { MembersAndRoles } from "./pages/Workspaces/MembersAndRoles"
 import { ConsoleLogs } from "./pages/ConsoleLogs/ConsoleLogs"
+import { Inbox } from "./pages/Admin/Inbox"
+import { RepeatedQuestions } from "./pages/Admin/RepeatedQuestions"
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -42,6 +44,9 @@ function App() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
+
+            <Route path="/admin/inbox" element={<Inbox />} />
+            <Route path="/admin/questions" element={<RepeatedQuestions />} />
 
             <Route path="/workspaces" element={<WorkspaceSettings />} />
             <Route path="/flows" element={<FlowBuilder />} />

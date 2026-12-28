@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, ARRAY, Text
+from sqlalchemy import ARRAY, Boolean, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 from datetime import datetime
 import uuid
@@ -15,8 +15,22 @@ class KnowledgeBase(Base):
     # File information
     file_name = Column(String(255), nullable=False)
     file_size = Column(Integer, nullable=False)  # Size in bytes
-    file_url = Column(Text, nullable=False)  # Cloudinary URL
+    file_url = Column(Text, nullable=True)  # Web link, or Cloudinary URL for older uploads
+    file_path = Column(Text, nullable=True)  # Uploaded PDF, relative to BASE_DOCS_DIR
+    content = Column(Text, nullable=True)  # Text written directly by an admin
     file_type = Column(String(100), nullable=False)  # MIME type
+
+    source_type = Column(String(10), nullable=False, default="pdf", server_default="pdf")  # pdf | url | text
+
+    # Indexing state, maintained by the worker
+    status = Column(String(12), nullable=False, default="pending", server_default="pending")  # pending | processing | ready | failed
+    error = Column(Text, nullable=True)
+    chunk_count = Column(Integer, nullable=False, default=0, server_default="0")
+
+    # Notices get a strong newest-first boost; reference documents barely any.
+    is_notice = Column(Boolean, nullable=False, default=False, server_default="false")
+    published_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+    expires_at = Column(DateTime, nullable=True)
 
     # Metadata
     tags = Column(ARRAY(String), default=list)  # Tags for categorization

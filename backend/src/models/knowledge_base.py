@@ -29,6 +29,7 @@ from pydantic import BaseModel
 from utils import get_db
 from . import KnowledgeBase, User, Workspace
 from utils.auth import get_current_user
+from utils.workspace_access import mark_knowledge_changed
 
 router = APIRouter()
 
@@ -62,7 +63,7 @@ class KnowledgeBaseFileResponse(BaseModel):
     workspace_id: str
     file_name: str
     file_size: int
-    file_url: str
+    file_url: str | None
     file_type: str
     tags: List[str]
     created_at: datetime
@@ -233,6 +234,9 @@ async def create_knowledge_base_file(
     
     db.add(db_file)
     db.commit()
+    # Imported here because tasks imports the models package
+    from tasks import enqueue, index_source
+    enqueue(index_source, db_file.id)
     db.refresh(db_file)
     
     return db_file
@@ -288,6 +292,7 @@ async def delete_knowledge_base_file(
         # Continue even if Cloudinary deletion fails
     
     # Delete from database
+    mark_knowledge_changed(db, workspace_id)
     db.delete(file)
     db.commit()
     

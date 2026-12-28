@@ -3,3 +3,7 @@ node_module/
 .venv/
 
 __pycache__/
+
+# Uploaded documents
+backend/data/*
+!backend/data/.gitkeep

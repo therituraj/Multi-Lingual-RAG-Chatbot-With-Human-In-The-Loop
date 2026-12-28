@@ -45,7 +45,6 @@ def decode_token(token: str) -> Optional[dict]:
     """Decode and verify a JWT token"""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        print("payload",payload)
         return payload
     except JWTError:
         return None

@@ -50,7 +50,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <Link to="/">
-              <Logo size="md" useImage/>
+              <Logo size="md" useImage theme='dark'/>
             </Link>
               
           </div>

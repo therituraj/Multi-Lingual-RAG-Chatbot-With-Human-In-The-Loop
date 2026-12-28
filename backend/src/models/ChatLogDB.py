@@ -12,6 +12,11 @@ class ChatLogDB(Base):
     user_message = Column(Text, nullable=False)
     bot_response = Column(Text, nullable=True)
     
+    # Hash of the normalised question, used to group repeats
+    question_key = Column(String(64), nullable=True, index=True)
+    language = Column(String(8), nullable=True)
+    served_from_cache = Column(Boolean, nullable=False, default=False, server_default="false")
+
     # RAG specific fields
     retrieved_faqs = Column(JSON, nullable=True)  # Store matched FAQ IDs and scores
     similarity_score = Column(Float, nullable=True)

@@ -137,6 +137,7 @@ class WidgetService:
             db.commit()
             
             logger.info(f"Deleted widget {widget_id}")
+            return True
             
         except HTTPException:
             raise
